@@ -35,7 +35,7 @@ T0/T1 wave anchors: CHARLS W1 (2011) / W3 (2015), follow-up W4–W6; HRS W8 (200
 
 - **R 4.6.2** with packages `data.table, jsonlite, survival, cmprsk, metafor, mice, lcmm`
 - **Python ≥ 3.10** with `pandas, numpy, matplotlib` (figure and submission-document builders only, not the statistical analyses)
-- Scripts using randomness set explicit seeds (`set.seed(20261204)` / `set.seed(20261209)`); the 20 multiple imputations are exactly reproducible.
+- Scripts using randomness set explicit seeds (`set.seed(20261204)` / `set.seed(20261209)`; multiple imputation uses `mice(seed = 2026)`); the 20 multiple imputations are exactly reproducible.
 
 ## 3. Run order
 
@@ -46,7 +46,7 @@ Run from the pipeline working directory (the directory containing `data/`; scrip
 | 1 | `code/r10_rebuild_panels.R` | Analytic panels (`panels_common.rds`, panel CSVs), STROBE cascade counts (`strobe_flow_common.csv`); six-step eligibility cascade; event-time midpoint refinement; household cluster IDs |
 | 2 | `code/r11_main_models.R` | **Primary models**: cohort-specific Cox M1/M2/M3 + DL/REML/HKSJ pooling (`cox_common_all.csv`, `meta_common_all.csv`) |
 | 3 | `code/r12_sensitivities.R` | Sensitivity battery: threshold (k = 0.25), standardization anchor, objective-domain composition (BMI exclusion), outcome definition, event-time convention |
-| 4 | `code/r13_robustness.R` | Fine–Gray competing risk (HRS), multiple imputation (m = 20), Schoenfeld PH tests, E-values |
+| 4 | `code/r13_robustness.R` | Fine–Gray competing risk (all cohorts), multiple imputation (m = 20), Schoenfeld PH tests, E-values |
 | 5 | `code/r14_interactions.R` | Continuous ΔS × ΔO multiplicative interaction; RERI (additive interaction) |
 | 6 | `code/r15_report_tables.R` | Manuscript Table 2 (pooled HRs, I², HKSJ P) and report tables |
 | 7 | `code/r16_cvd.R` | Outcome specificity: incident CVD/stroke/heart disease |
@@ -55,21 +55,21 @@ Run from the pipeline working directory (the directory containing `data/`; scrip
 | 10 | `code/r19_ipw_sensitivity.R` | Inverse-probability-of-inclusion weighting (selection analysis) |
 | 11 | `code/r20_elsa2012_sensitivity.R` | ELSA follow-up truncated at 2012 (death-ascertainment window) |
 | 12 | `code/r21_cog_matched.R` | Domain-matched cognition sub-analysis (self-rated memory vs objective cognition) |
-| S | `code/s01_table1.R` | Table 1 baseline characteristics (`table1_common.csv`) |
+| S | `code/s01_table1.R` | **SUPERSEDED** by `r15_report_tables.R` (Table 1 producer); kept for provenance only |
 | S | `code/s02_evalue.R` | E-value report tables |
 | S | `code/s03_meta_heterogeneity.R` | Heterogeneity / prediction-interval report |
-| S | `code/s04_std_cif.R` | Age-standardized cumulative incidence (Table 3 absolute risks) |
+| S | `code/s04_std_cif.R` | **SUPERSEDED** by `r15_report_tables.R` (CIF producer); kept for provenance only |
 | S | `code/s05_hrs_selection.R`, `code/s09_selection_charls_elsa.R` | eTable 1 / 1b: included vs excluded comparisons (HRS half-sample design) |
-| S | `code/s06_w6_composition.R` | Wave-6 composition checks |
+| S | `code/s06_w6_composition.R` | **NOT USED** in manuscript; kept for provenance only |
 | S | `code/s07_strobe.R` | STROBE flow counts cross-check |
 | S | `code/s08_multlcmm.R` | **Exploratory**: multivariate latent-class joint trajectory models (supportive context only) |
 | F | `build/make_figures_v2.py` | Figure 1 (STROBE flow) and Figure 2 (M3 forest plot), PNG 300 dpi + vector PDF |
-| F | `build/md2docx_v2.py`, `build/build_strobe.py`, `build/md2docx_cover.py` | Submission documents: manuscript DOCX, STROBE checklist DOCX, cover letter DOCX |
+| F | `build/md2docx_v2.py`, `build/build_strobe.py`, `build/build_supplement.py`, `build/md2docx_cover.py` | Submission documents: manuscript DOCX, STROBE checklist DOCX, supplementary online content DOCX, cover letter DOCX |
 
 > Debugging/verification scratch scripts (files prefixed `_dbg`, `verify_*`, `s08_debug*`) are intentionally **not** part of this repository; every reported number regenerates from the scripts above alone.
 
 ## 4. Reproducibility notes
 
 - Primary pooled estimates (M3, k = 0.5 SD, DL): ADL concordant decline HR 1.35 (95% CI 1.14–1.60), subjective-only 1.19 (1.08–1.31), objective-only 1.12 (0.97–1.29); IADL 1.60 (1.38–1.87), 1.24 (1.06–1.45), 1.43 (1.26–1.62).
-- The analysis plan is retrospectively registered on the Open Science Framework (DOI to be added upon registration).
+- The analysis plan is retrospectively registered on the Open Science Framework (DOI: 10.17605/OSF.IO/FX5GN).
 - Funding: "Stroke Prevention and Treatment Technology Research" project (WKZX2023CZ0303), Medical and Health Science and Technology Development Research Center, National Health Commission of China.
