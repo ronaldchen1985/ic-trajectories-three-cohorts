@@ -54,11 +54,37 @@ def add_par(text, size=None, bold=False, align=None, space_after=None):
     if space_after is not None: par.paragraph_format.space_after = Pt(space_after)
     return par
 
+def _set_three_line(t):
+    """三线表：顶线/底线粗(1.5pt)，表头下横线细(0.5pt)，无竖线、无内部横线。"""
+    tblPr = t._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for edge, val, sz in (("top", "single", 12), ("left", "none", 0),
+                          ("bottom", "single", 12), ("right", "none", 0),
+                          ("insideH", "none", 0), ("insideV", "none", 0)):
+        el = OxmlElement("w:" + edge)
+        el.set(qn("w:val"), val)
+        el.set(qn("w:sz"), str(sz))
+        el.set(qn("w:space"), "0")
+        el.set(qn("w:color"), "000000" if val == "single" else "auto")
+        borders.append(el)
+    tblPr.append(borders)
+    for cell in t.rows[0].cells:
+        tcPr = cell._tc.get_or_add_tcPr()
+        tcB = OxmlElement("w:tcBorders")
+        b = OxmlElement("w:bottom")
+        b.set(qn("w:val"), "single")
+        b.set(qn("w:sz"), "4")
+        b.set(qn("w:space"), "0")
+        b.set(qn("w:color"), "000000")
+        tcB.append(b)
+        tcPr.append(tcB)
+
 def add_table(rows):
-    """rows: list of list[str]; 第一行表头"""
+    """rows: list of list[str]; 第一行表头（三线表样式）"""
     ncol = max(len(r) for r in rows)
     t = doc.add_table(rows=len(rows), cols=ncol)
-    t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    _set_three_line(t)
     for i, row in enumerate(rows):
         for j in range(ncol):
             cell = t.cell(i, j)
