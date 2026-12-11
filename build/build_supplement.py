@@ -290,8 +290,36 @@ print("supplement_v2.md saved, lines:", len(md))
 # ================= docx =================
 doc = Document()
 st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(10)
+def _set_three_line(t):
+    """三线表：顶线/底线粗(1.5pt)，表头下横线细(0.5pt)，无竖线、无内部横线。"""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    tblPr = t._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for edge, val, sz in (("top", "single", 12), ("left", "none", 0),
+                          ("bottom", "single", 12), ("right", "none", 0),
+                          ("insideH", "none", 0), ("insideV", "none", 0)):
+        el = OxmlElement("w:" + edge)
+        el.set(qn("w:val"), val)
+        el.set(qn("w:sz"), str(sz))
+        el.set(qn("w:space"), "0")
+        el.set(qn("w:color"), "000000" if val == "single" else "auto")
+        borders.append(el)
+    tblPr.append(borders)
+    for cell in t.rows[0].cells:
+        tcPr = cell._tc.get_or_add_tcPr()
+        tcB = OxmlElement("w:tcBorders")
+        b = OxmlElement("w:bottom")
+        b.set(qn("w:val"), "single")
+        b.set(qn("w:sz"), "4")
+        b.set(qn("w:space"), "0")
+        b.set(qn("w:color"), "000000")
+        tcB.append(b)
+        tcPr.append(tcB)
+
 def add_table(rows):
-    t = doc.add_table(rows=len(rows), cols=len(rows[0])); t.style = "Table Grid"
+    t = doc.add_table(rows=len(rows), cols=len(rows[0]))
+    _set_three_line(t)
     for i, row in enumerate(rows):
         for j, v in enumerate(row):
             cellp = t.cell(i, j).paragraphs[0]
