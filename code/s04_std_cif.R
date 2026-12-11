@@ -1,3 +1,4 @@
+# SUPERSEDED by r15_report_tables.R (CIF 实际由 r15 写 out/rebuild/cif_common.csv) — do not use. 保留仅供历史追溯。
 # S4: 年龄标准化 Aalen-Johansen CIF（R2-m6）
 # 面板: data/panel_R_*_k0.5.csv; 事件码: event==1→1(ADL), died→2(death), else 0（与 03_finegray.R 一致）
 # 标准化: 三层年龄带 (50-64 / 65-74 / 75+)，标准人口 = 三队列分析集合并的年龄构成

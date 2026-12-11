@@ -1,3 +1,4 @@
+# SUPERSEDED by r15_report_tables.R (Table 1 实际生产者, 读 out/rebuild/table1_common.csv) — do not use. 保留仅供历史追溯。
 # S1: Table 1 一键重生成 —— 三队列总体 + 按轨迹组特征（k=0.5 主口径）
 # 输入: data/panel_R_{CHARLS,HRS,ELSA}_k0.5.csv + data/covar_*.csv
 # 输出: out/table1_overall.csv, out/table1_by_group.csv

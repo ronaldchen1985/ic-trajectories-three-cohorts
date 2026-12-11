@@ -1,17 +1,18 @@
-# S5: HRS 体测半样本轮换 —— 纳入 vs 排除选择偏倚表（R2-m11）
-# hrs_long.csv: HRS 全部受访者波次; 纳入者 = panel_R_HRS_k0.5.csv 的 id
+# S5: HRS 体测半样本轮换 —— 纳入 vs 排除选择偏倚表（R2-m11, v2 口径统一）
+# hrs_long.csv: HRS 全部受访者波次; 纳入者 = out/rebuild/panel_common_HRS_k0.5.csv 的 id_key（重建面板，与分析样本同口径 n=3,882）
 # 比较基线 W8 (2006) 年龄≥50 受访者中 纳入 vs 排除 的特征
 library(data.table)
 setwd("D:/CHARLS/主观客观IC联合轨迹研究/主客观IC联合轨迹研究/强化分析")
 if (!dir.exists("out")) dir.create("out")
 
 L <- fread("data/hrs_long.csv")
-P <- fread("data/panel_R_HRS_k0.5.csv")
 L[, id := as.character(id)]
-P[, id := as.character(id)]
+L[, id_key := gsub("[^0-9]", "", id)]
+P <- fread("out/rebuild/panel_common_HRS_k0.5.csv",
+           colClasses = list(character = "id_key"))
 
 W8 <- L[wave == 8 & age >= 50]
-W8[, included := id %in% P$id]
+W8[, included := id_key %in% P$id_key]
 # 排除原因细分（可解释性）: 是否缺体测 (grip), 是否缺认知 (tr20), 基线ADL
 W8[, miss_grip := is.na(grip)]
 W8[, miss_cog := is.na(tr20)]

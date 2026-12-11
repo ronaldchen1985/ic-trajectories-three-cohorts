@@ -1,3 +1,4 @@
+# NOT USED IN MANUSCRIPT (未被论文引用; 读 data/charls_long_ext.csv 旧数据) — do not use. 保留仅供历史追溯。
 # S6: CHARLS 分析集 W6 (2021-2023) 访视年构成（R2-m12）
 library(data.table)
 setwd("D:/CHARLS/主观客观IC联合轨迹研究/主客观IC联合轨迹研究/强化分析")
