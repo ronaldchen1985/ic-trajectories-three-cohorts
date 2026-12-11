@@ -128,7 +128,7 @@ sel_rows = [
 for r in sel_rows:
     md.append("| %s | %s | %s | %s | %s | %s | %s |" % (r[0], r[1], r[2], "\u2014" if pd.isna(r[3]) else "%.2f" % r[3], r[4], r[5], "\u2014" if pd.isna(r[6]) else "%.2f" % r[6]))
 rc = rsn[rsn.cohort == "CHARLS"].set_index("reason").pct; re_ = rsn[rsn.cohort == "ELSA"].set_index("reason").pct
-md.append("\nNote: measured at T0 (CHARLS wave 1, ELSA wave 2); excluded = aged 50 years or older at T0 but not in the analytic sample. Exclusion reasons (mutually exclusive, cascade order)\u2014CHARLS: incomplete IC at T0/T1, %.1f%%; no T1 participation, %.1f%%; ADL difficulty at T0/T1 (risk-set design), %.1f%%; zero post-T1 follow-up, %.1f%%. ELSA: no T1 participation, %.1f%%; incomplete IC, %.1f%%; ADL difficulty at T0/T1, %.1f%%; zero follow-up, %.1f%%. CES-D scales differ (CHARLS 0-30; ELSA 0-8). The ADL-difficulty contrast partly reflects the risk-set definition, which excludes prevalent cases by design.\n"
+md.append("\nNote: measured at T0 (CHARLS wave 1, ELSA wave 2); excluded = aged 50 years or older at T0 but not in the analytic sample. Exclusion reasons (mutually exclusive, cascade order)—CHARLS: incomplete IC at T0/T1, %.1f%%; no T1 participation, %.1f%%; ADL difficulty at T0/T1 (risk-set design), %.1f%%; zero post-T1 follow-up, %.1f%%. ELSA: no T1 participation, %.1f%%; incomplete IC, %.1f%%; ADL difficulty at T0/T1, %.1f%%; zero follow-up, %.1f%%. CES-D scales differ (CHARLS 0-30; ELSA 0-8). The ADL-difficulty contrast partly reflects the risk-set definition, which excludes prevalent cases by design.\n"
           % (rc["IC_incomplete"], rc["no_T1_participation"], rc["ADL_positive_T0T1"], rc["zero_followup"],
              re_["no_T1_participation"], re_["IC_incomplete"], re_["ADL_positive_T0T1"], re_["zero_followup"]))
 
@@ -170,7 +170,7 @@ md.append("|---|---|---|---|---|---|")
 for _, r in fg.iterrows():
     md.append("| %s | %s | %s | %s | %s | %d |" % (r.cohort, r.outcome.upper(), GLAB[r.group],
               hrci(r.sHR, r.lo, r.hi), pfmt(r.p), r.n_death))
-md.append("\nNote: death counts differ between ADL (908 in HRS) and IADL (864 in HRS) risk sets because the IADL risk set additionally requires freedom from IADL difficulty at baseline. Death times are approximated at death year \u2212 0.5 (year-precision records); for approximately 10% of HRS competing events (93 ADL, 90 IADL) this approximation precedes the participant's last alive observation, and those competing events are timed at the last observation so that event times never precede the last alive observation.\n")
+md.append("\nNote: death counts differ between ADL (908 in HRS) and IADL (864 in HRS) risk sets because the IADL risk set additionally requires freedom from IADL difficulty at baseline. Death times are approximated at death year − 0.5 (year-precision records); for approximately 10% of HRS competing events (93 ADL, 90 IADL) this approximation precedes the participant's last alive observation, and those competing events are timed at the last observation so that event times never precede the last alive observation.\n")
 
 md.append("\n### 2d. Multiple imputation (m=20) repeating model 3\n")
 md.append("| Cohort | Outcome | Group | HR (95% CI) | P |")
@@ -357,7 +357,7 @@ rows = [["Cohort", "Outcome", "Group", "sHR (95% CI)", "P", "Deaths"]]
 for _, r in fg.iterrows():
     rows.append([r.cohort, r.outcome.upper(), GLAB[r.group], hrci(r.sHR, r.lo, r.hi), pfmt(r.p), "%d" % r.n_death])
 add_table(rows)
-doc.add_paragraph("Note: death counts differ between ADL (908 in HRS) and IADL (864 in HRS) risk sets because the IADL risk set additionally requires freedom from IADL difficulty at baseline. Death times are approximated at death year \u2212 0.5 (year-precision records); for approximately 10% of HRS competing events (93 ADL, 90 IADL) this approximation precedes the participant's last alive observation, and those competing events are timed at the last observation so that event times never precede the last alive observation.")
+doc.add_paragraph("Note: death counts differ between ADL (908 in HRS) and IADL (864 in HRS) risk sets because the IADL risk set additionally requires freedom from IADL difficulty at baseline. Death times are approximated at death year − 0.5 (year-precision records); for approximately 10% of HRS competing events (93 ADL, 90 IADL) this approximation precedes the participant's last alive observation, and those competing events are timed at the last observation so that event times never precede the last alive observation.")
 
 doc.add_heading("2d. Multiple imputation (m=20) repeating model 3", level=2)
 rows = [["Cohort", "Outcome", "Group", "HR (95% CI)", "P"]]
@@ -387,11 +387,11 @@ add_table(rows)
 doc.add_heading("2g. Interaction tests", level=2)
 rows = [["Outcome", "Term", "Pooled beta (95% CI)", "P", "I\u00b2"]]
 for _, r in intm.iterrows():
-    rows.append([r.outcome.upper(), r.term, "%.3f (%.3f\u2013%.3f)" % r.pooled_beta, r.lo, r.hi, pfmt(r.p), i2fmt(r.I2)])
+    rows.append([r.outcome.upper(), r.term, "%.3f (%.3f\u2013%.3f)" % (r.pooled_beta, r.lo, r.hi), pfmt(r.p), i2fmt(r.I2)])
 add_table(rows)
 rows = [["Cohort", "Outcome", "RERI (95% CI)", "P", "AP"]]
 for _, r in reri.iterrows():
-    rows.append([r.cohort, r.outcome.upper(), "%.3f (%.3f\u2013%.3f)" % r.RERI, r["RERI_lo.V1"], r["RERI_hi.V1"], pfmt(r["RERI_p.V1"]), "%.3f" % r.AP])
+    rows.append([r.cohort, r.outcome.upper(), "%.3f (%.3f\u2013%.3f)" % (r.RERI, r["RERI_lo.V1"], r["RERI_hi.V1"]), pfmt(r["RERI_p.V1"]), "%.3f" % r.AP])
 add_table(rows)
 
 doc.add_heading("2h. Incremental discrimination (10-fold cross-validated concordance)", level=2)
