@@ -9,8 +9,9 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 BASE = r"D:\CHARLS\主观客观IC联合轨迹研究\主客观IC联合轨迹研究\新稿"
-SRC = os.path.join(BASE, "manuscript_v2.md")
-OUT = os.path.join(BASE, "subjective_objective_IC_joint_trajectories_manuscript_v2.docx")
+import sys
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, "manuscript_v2.md")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(BASE, "subjective_objective_IC_joint_trajectories_manuscript_v2.docx")
 
 lines = open(SRC, encoding="utf-8").read().split("\n")
 
@@ -26,11 +27,7 @@ pf = st.paragraph_format
 pf.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
 pf.space_after = Pt(6)
 
-# 页码（页脚居中）
-sec = doc.sections[0]
-p = sec.footer.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-fld = OxmlElement("w:fldSimple"); fld.set(qn("w:instr"), "PAGE")
-p._p.append(fld)
+# 期刊要求：不加页码与行号（由在线校样系统统一编号）
 
 def add_runs(par, text):
     """解析 **bold** 与 *italic*"""
@@ -157,17 +154,21 @@ flush_table()
 # 嵌入图件
 doc.add_page_break()
 add_par("Figures", size=14, bold=True)
-for img, cap in [
+for img, cap, alt in [
     ("figure1_strobe_flow_v2.png",
-     "Figure 1. Participant flow (STROBE), by cohort. Stepwise exclusion counts and reasons from T0 respondents to the analytic sample."),
+     "Figure 1. Participant flow (STROBE), by cohort. Stepwise exclusion counts and reasons from T0 respondents to the analytic sample.",
+     "Alt text: Flow diagram showing, for each of the three cohorts (CHARLS, HRS and ELSA), the number of participants assessed at the baseline wave and excluded step by step with reasons, down to the final analytic sample."),
     ("figure2_forest_m3_v2.png",
-     "Figure 2. Model 3 hazard ratios for incident ADL and IADL difficulty by joint trajectory group (reference: stable). Squares: cohort-specific estimates; diamonds: random-effects pooled estimates (DerSimonian-Laird; REML identical to two decimals); dotted lines: 95% prediction intervals."),
+     "Figure 2. Model 3 hazard ratios for incident ADL and IADL difficulty by joint trajectory group (reference: stable). Squares: cohort-specific estimates; diamonds: random-effects pooled estimates (DerSimonian-Laird; REML identical to two decimals); dotted lines: 95% prediction intervals.",
+     "Alt text: Forest plot with two panels (incident ADL difficulty and incident IADL difficulty). Each panel shows hazard ratios with 95% confidence intervals for subjective-only, objective-only and concordant decline versus the stable group: squares for cohort-specific estimates and diamonds for random-effects pooled estimates, with I-squared statistics and 95% prediction intervals where interpretable."),
 ]:
     path = os.path.join(BASE, img)
     doc.add_picture(path, width=Inches(6.3))
     doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
-    cp = add_par(cap, size=9, space_after=12)
+    cp = add_par(cap, size=9, space_after=2)
     cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    ap = add_par(alt, size=9, space_after=12)
+    ap.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 doc.save(OUT)
 print("saved:", OUT)
