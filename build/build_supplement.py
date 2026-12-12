@@ -49,19 +49,19 @@ cmp_ = pd.read_csv(BASE + r"\hrs_halfsample_compare.csv")
 
 VARLAB = {"S1": "Decline threshold 0.25 \u00d7 SD of change distribution",
           "S2_baselineSD": "Baseline-SD threshold (0.5 \u00d7 SD of T0 score)",
-          "S3_anchorT0": "T0-anchored standardization",
+          "S3_anchorT0": "T0-anchored standardisation",
           "S4_dropBMI": "Objective score excluding the BMI domain",
           "S5_complete4": "Complete four-domain objective scores at both waves",
           "S6_nativeADL": "Cohort-native ADL outcome definitions",
           "S7_right": "Event time at first positive wave (right edge)",
           "S7_old05": "Event time 0.5 y before first positive wave",
-          "S8_anchor_baseSD": "T0-anchored standardization + baseline-SD threshold (combined)",
+          "S8_anchor_baseSD": "T0-anchored standardisation + baseline-SD threshold (combined)",
           "S9_maskO": "Wave-matched objective-domain composition"}
 
 # ================= 汇总 markdown =================
 md = []
 md.append("# Supplementary Online Content\n")
-md.append("**Subjective and Objective Indicator Streams of Intrinsic Capacity and Risk of Incident Functional Difficulty: A Harmonized Analysis of Three National Aging Cohorts**\n")
+md.append("**Subjective and Objective Indicator Streams of Intrinsic Capacity and Risk of Incident Functional Difficulty: A Harmonised Analysis of Three National Ageing Cohorts**\n")
 md.append("All estimates follow the model-3 covariate specification (demographics, lifestyle, comorbidity, self-rated health, urban/rural residence in CHARLS, and baseline subjective [S0] and objective [O0] levels) unless noted. Pooled estimates use DerSimonian\u2013Laird random-effects meta-analysis across cohorts.\n")
 
 
@@ -69,11 +69,11 @@ md.append("All estimates follow the model-3 covariate specification (demographic
 # ---- eMethods ----
 EMETHODS = """## eMethods. Supplementary methods
 
-**Indicator items.** Self-rated vision and hearing used 5- or 6-level responses (reverse-coded); depressive symptoms used the 8- or 10-item Center for Epidemiologic Studies Depression scale (sign-reversed). Grip strength used the dominant hand; gait speed used a timed walk (sign-reversed where recorded as time). Cognitive performance was the mean of z-standardized immediate word recall and serial-7s subtraction in CHARLS and HRS, and of immediate word recall and date orientation in ELSA; when only one test was available, that test alone was used. All three subjective domains were required non-missing; at least three of four objective domains were required. Body mass index was treated linearly (higher coded as better capacity) to preserve a harmonized four-domain objective score; sensitivity analyses excluding this domain and requiring complete four-domain scores are reported in eTable 2.
+**Indicator items.** Self-rated vision and hearing used 5- or 6-level responses (reverse-coded); depressive symptoms used the 8- or 10-item Center for Epidemiologic Studies Depression scale (sign-reversed). Grip strength used the dominant hand; gait speed used a timed walk (sign-reversed where recorded as time). Cognitive performance was the mean of z-standardised immediate word recall and serial-7s subtraction in CHARLS and HRS, and of immediate word recall and date orientation in ELSA; when only one test was available, that test alone was used. All three subjective domains were required non-missing; at least three of four objective domains were required. Body mass index was treated linearly (higher coded as better capacity) to preserve a harmonised four-domain objective score; sensitivity analyses excluding this domain and requiring complete four-domain scores are reported in eTable 2.
 
 **Event times and censoring.** Event times were assigned to the midpoint between the last observed difficulty-free wave and the first positive wave; waves with missing outcome data contributed no observation time; non-events were censored at the last observed outcome wave or at death. Alternative conventions (first positive wave [right edge] and a fixed 0.5-year offset) were examined in sensitivity analyses (eTable 2).
 
-**Cardiovascular outcomes.** Incident cardiovascular events (composite, stroke, heart disease) were constructed from the same harmonized follow-up structure as the functional outcomes, using cohort-specific self-reported physician diagnoses.
+**Cardiovascular outcomes.** Incident cardiovascular events (composite, stroke, heart disease) were constructed from the same harmonised follow-up structure as the functional outcomes, using cohort-specific self-reported physician diagnoses.
 
 **Multiple imputation.** Covariates were imputed by chained equations (m = 20, seed 2026); exposures and outcomes were not imputed; model-3 estimates were combined with Rubin's rules.
 
@@ -83,7 +83,7 @@ EMETHODS = """## eMethods. Supplementary methods
 
 **Small-sample meta-analytic inference.** Hartung-Knapp-Sidik-Jonkman adjustment is reported only for cells with three contributing cohorts (ADL outcomes); with two cohorts (IADL outcomes) the adjustment has a single degree of freedom and yields uninterpretable intervals. Restricted-maximum-likelihood pooled estimates were identical to DerSimonian-Laird estimates to two decimal places in all cells.
 
-**Latent class trajectory models.** Bivariate latent class linear mixed models jointly classified all available waves of S and O (random intercept, class-specific slopes; class number by BIC). Because post-T1 waves enter classification, these models characterize a level-plus-trend phenotype with potential future-information leakage and are reported only as supportive context (eTable 3).
+**Latent class trajectory models.** Bivariate latent class linear mixed models jointly classified all available waves of S and O (random intercept, class-specific slopes; class number by BIC). Because post-T1 waves enter classification, these models characterise a level-plus-trend phenotype with potential future-information leakage and are reported only as supportive context (eTable 3).
 """
 for _para in EMETHODS.split("\n\n"):
     md.append("\n" + _para + "\n")
@@ -170,7 +170,7 @@ md.append("|---|---|---|---|---|---|")
 for _, r in fg.iterrows():
     md.append("| %s | %s | %s | %s | %s | %d |" % (r.cohort, r.outcome.upper(), GLAB[r.group],
               hrci(r.sHR, r.lo, r.hi), pfmt(r.p), r.n_death))
-md.append("\nNote: death counts differ between ADL (908 in HRS) and IADL (864 in HRS) risk sets because the IADL risk set additionally requires freedom from IADL difficulty at baseline. Death times are approximated at death year − 0.5 (year-precision records); for approximately 10% of HRS competing events (93 ADL, 90 IADL) this approximation precedes the participant's last alive observation, and those competing events are timed at the last observation so that event times never precede the last alive observation.\n")
+md.append("\nNote: death counts differ between ADL (908 in HRS) and IADL (864 in HRS) risk sets because the IADL risk set additionally requires freedom from IADL difficulty at baseline. Death times are approximated at death year \u2212 0.5 (year-precision records); for approximately 10% of HRS competing events (93 ADL, 90 IADL) this approximation precedes the participant's last alive observation, and those competing events are timed at the last observation so that event times never precede the last alive observation.\n")
 
 md.append("\n### 2d. Multiple imputation (m=20) repeating model 3\n")
 md.append("| Cohort | Outcome | Group | HR (95% CI) | P |")
@@ -327,7 +327,7 @@ def add_table(rows):
             if i == 0: run.bold = True
     doc.add_paragraph("")
 doc.add_heading("Supplementary Online Content", level=0)
-doc.add_paragraph("Subjective and Objective Indicator Streams of Intrinsic Capacity and Risk of Incident Functional Difficulty: A Harmonized Analysis of Three National Aging Cohorts")
+doc.add_paragraph("Subjective and Objective Indicator Streams of Intrinsic Capacity and Risk of Incident Functional Difficulty: A Harmonised Analysis of Three National Ageing Cohorts")
 doc.add_paragraph("All estimates follow the model-3 covariate specification unless noted. Pooled estimates use DerSimonian\u2013Laird random-effects meta-analysis across cohorts.")
 
 
@@ -419,7 +419,7 @@ for _, r in intm.iterrows():
 add_table(rows)
 rows = [["Cohort", "Outcome", "RERI (95% CI)", "P", "AP"]]
 for _, r in reri.iterrows():
-    rows.append([r.cohort, r.outcome.upper(), "%.3f (%.3f\u2013%.3f)" % (r.RERI, r["RERI_lo.V1"], r["RERI_hi.V1"]), pfmt(r["RERI_p.V1"]), "%.3f" % r.AP])
+    rows.append([r.cohort, r.outcome.upper(), "%.3f (%.3f\u2013%.3f)" % (r.RERI, r["RERI_lo.V1"], r["RERI_hi.V1"], pfmt(r["RERI_p.V1"]), "%.3f" % r.AP])
 add_table(rows)
 
 doc.add_heading("2h. Incremental discrimination (10-fold cross-validated concordance)", level=2)
