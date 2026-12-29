@@ -1,10 +1,10 @@
-# Decline in Subjective and Objective Indicator Streams of Intrinsic Capacity and Risk of Incident Functional Difficulty: A Harmonized Analysis of Three National Aging Cohorts
+# Composition of Four-Year Change in Intrinsic Capacity Indicators and Subsequent Functional Difficulty in Three Ageing Cohorts
 
-Analysis code for the manuscript submitted to *Age and Ageing* (2026).
+Analysis code for the manuscript (v3, 2026).
 
-**Study**: Four joint trajectory groups of the subjective (self-reported) and objective (performance-based) indicator streams of intrinsic capacity (4-year change window; primary decline threshold 0.5 SD of the cohort-specific change distribution) related to incident ADL difficulty (5 harmonized common items; 3,444 events) and incident IADL difficulty (4 harmonized common items, HRS + ELSA; 1,692 events) in N = 12,375 community-dwelling adults aged ≥ 50 years from CHARLS, HRS and ELSA. Cohort-specific Cox models are pooled by DerSimonian–Laird random-effects meta-analysis, with a prespecified robustness battery (competing risk, multiple imputation, proportional-hazards diagnostics, E-values, inverse-probability weighting, additive interaction, incremental discrimination).
+**Study**: Four joint trajectory groups of the subjective (self-reported) and objective (performance-based) indicator streams of intrinsic capacity (4-year change window; primary decline threshold 0.5 SD of the cohort-specific change distribution) related to incident ADL difficulty (primary outcome; 5 harmonized common items; 3,444 events) and incident IADL difficulty (secondary outcome; 4 harmonized common items, HRS + ELSA; 1,411 events in outcome-specific nested risk sets free of IADL difficulty at both waves) in N = 12,375 community-dwelling adults aged ≥ 50 years from CHARLS, HRS and ELSA. Cohort-specific Cox models are pooled by DerSimonian–Laird random-effects meta-analysis, with a prespecified robustness battery (competing risk, multiple imputation, proportional-hazards diagnostics, E-values, inverse-probability weighting, additive interaction, incremental discrimination) and two post-registration exploratory analyses (fixed-weight composite vs free change composition; change history beyond current levels).
 
-**Authors**: Yong Chen, Gan Zhang (co-first), Can Sun, Kailin Xia, Yu Fu (corresponding, lilac_fu@126.com), Department of Neurology, Peking University Third Hospital, Beijing, China.
+**Authors**: Yong Chen, Gan Zhang (co-first), Can Sun, Kailin Xia, Dongsheng Fan, Yu Fu (corresponding, lilac_fu@126.com), Department of Neurology, Peking University Third Hospital, Beijing, China.
 
 ---
 
@@ -35,7 +35,7 @@ T0/T1 wave anchors: CHARLS W1 (2011) / W3 (2015), follow-up W4–W6; HRS W8 (200
 
 - **R 4.6.2** with packages `data.table, jsonlite, survival, cmprsk, metafor, mice, lcmm`
 - **Python ≥ 3.10** with `pandas, numpy, matplotlib` (figure and submission-document builders only, not the statistical analyses)
-- Scripts using randomness set explicit seeds (`set.seed(20261204)` / `set.seed(20261209)`; multiple imputation uses `mice(seed = 2026)`); the 20 multiple imputations are exactly reproducible.
+- Scripts using randomness set explicit seeds (`set.seed(20261204)` / `set.seed(20261209)` / `set.seed(20261229)`; multiple imputation uses `mice(seed = 20261229)`); the 20 multiple imputations are exactly reproducible.
 
 ## 3. Run order
 
@@ -43,10 +43,10 @@ Run from the pipeline working directory (the directory containing `data/`; scrip
 
 | # | Script | What it produces |
 |---|---|---|
-| 1 | `code/r10_rebuild_panels.R` | Analytic panels (`panels_common.rds`, panel CSVs), STROBE cascade counts (`strobe_flow_common.csv`); six-step eligibility cascade; event-time midpoint refinement; household cluster IDs |
+| 1 | `code/r10_rebuild_panels.R` | Analytic panels (`panels_common.rds`, panel CSVs), STROBE cascade counts (`strobe_flow_common.csv`); six-step eligibility cascade; **outcome-specific risk sets** (IADL analyses additionally require freedom from IADL difficulty at both waves: HRS 3,563 / ELSA 3,436); event-time midpoint refinement; household cluster IDs |
 | 2 | `code/r11_main_models.R` | **Primary models**: cohort-specific Cox M1/M2/M3 + DL/REML/HKSJ pooling (`cox_common_all.csv`, `meta_common_all.csv`) |
 | 3 | `code/r12_sensitivities.R` | Sensitivity battery: threshold (k = 0.25), standardization anchor, objective-domain composition (BMI exclusion), outcome definition, event-time convention |
-| 4 | `code/r13_robustness.R` | Fine–Gray competing risk (all cohorts), multiple imputation (m = 20), Schoenfeld PH tests, E-values |
+| 4 | `code/r13_robustness.R` | Fine–Gray competing risk (all cohorts), Schoenfeld PH tests, E-values. Note: its multiple-imputation section imputed covariates after simple 0/median fills and is **superseded by `r24_mi_proper.R`** |
 | 5 | `code/r14_interactions.R` | Continuous ΔS × ΔO multiplicative interaction; RERI (additive interaction) |
 | 6 | `code/r15_report_tables.R` | Manuscript Table 2 (pooled HRs, I², HKSJ P) and report tables |
 | 7 | `code/r16_cvd.R` | Outcome specificity: incident CVD/stroke/heart disease |
@@ -55,6 +55,10 @@ Run from the pipeline working directory (the directory containing `data/`; scrip
 | 10 | `code/r19_ipw_sensitivity.R` | Inverse-probability-of-inclusion weighting (selection analysis) |
 | 11 | `code/r20_elsa2012_sensitivity.R` | ELSA follow-up truncated at 2012 (death-ascertainment window) |
 | 12 | `code/r21_cog_matched.R` | Domain-matched cognition sub-analysis (self-rated memory vs objective cognition) |
+| 13 | `code/r22_composite_vs_streams.R` | **Post-registration exploratory**: fixed-weight composite change score vs freely varying composition (dual-baseline specification; equal-weight and baseline-composite-only specifications as sensitivity) — manuscript Table 4, eTable 5a |
+| 14 | `code/r23_current_vs_history.R` | **Post-registration exploratory**: four-year change history beyond current (T1) levels — eTable 5b |
+| 15 | `code/r24_mi_proper.R` | Multiple imputation of **raw (unfilled) covariates** (m = 20; outcome and exposure in the imputation model) — replaces the MI section of `r13` |
+| V | `code/compare_old_new.R` | Verification: old vs new outputs after the IADL risk-set correction (backup under `out/rebuild_v2_backup_20261229/`) |
 | S | `code/s01_table1.R` | **SUPERSEDED** by `r15_report_tables.R` (Table 1 producer); kept for provenance only |
 | S | `code/s02_evalue.R` | E-value report tables |
 | S | `code/s03_meta_heterogeneity.R` | Heterogeneity / prediction-interval report |
@@ -63,13 +67,13 @@ Run from the pipeline working directory (the directory containing `data/`; scrip
 | S | `code/s06_w6_composition.R` | **NOT USED** in manuscript; kept for provenance only |
 | S | `code/s07_strobe.R` | STROBE flow counts cross-check |
 | S | `code/s08_multlcmm.R` | **Exploratory**: multivariate latent-class joint trajectory models (supportive context only) |
-| F | `build/make_figures_v2.py` | Figure 1 (STROBE flow) and Figure 2 (M3 forest plot), PNG 300 dpi + vector PDF |
-| F | `build/md2docx_v2.py`, `build/build_strobe.py`, `build/build_supplement.py`, `build/md2docx_cover.py` | Submission documents: manuscript DOCX, STROBE checklist DOCX, supplementary online content DOCX, cover letter DOCX |
+| F | `build/make_figures_v3.py` | Figure 1 (STROBE flow with nested IADL risk sets) and Figure 2 (M3 forest plot), PNG 300 dpi + vector PDF |
+| F | `build/md2docx_v2.py`, `build/build_strobe.py`, `build/build_supplement_v3.py`, `build/md2docx_cover.py` | Submission documents: manuscript DOCX, STROBE checklist DOCX, supplementary online content DOCX, cover letter DOCX |
 
 > Debugging/verification scratch scripts (files prefixed `_dbg`, `verify_*`, `s08_debug*`) are intentionally **not** part of this repository; every reported number regenerates from the scripts above alone.
 
 ## 4. Reproducibility notes
 
-- Primary pooled estimates (M3, k = 0.5 SD, DL): ADL concordant decline HR 1.35 (95% CI 1.14–1.60), subjective-only 1.19 (1.08–1.31), objective-only 1.12 (0.97–1.29); IADL 1.60 (1.38–1.87), 1.24 (1.06–1.45), 1.43 (1.26–1.62).
+- Primary pooled estimates (M3, k = 0.5 SD, DL): ADL concordant decline HR 1.35 (95% CI 1.14–1.60), subjective-only 1.19 (1.08–1.31), objective-only 1.12 (0.97–1.29); IADL (outcome-specific nested risk sets) 1.58 (1.34–1.87), 1.17 (1.00–1.38), 1.46 (1.27–1.67).
 - The analysis plan is retrospectively registered on the Open Science Framework (DOI: 10.17605/OSF.IO/FX5GN).
 - Funding: "Stroke Prevention and Treatment Technology Research" project (WKZX2023CZ0303), Medical and Health Science and Technology Development Research Center, National Health Commission of China.
