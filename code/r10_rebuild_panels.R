@@ -6,7 +6,7 @@
 #   [删失] 非事件: 最后有效观察波年 - T1年; NA 结局波不计入观察;
 #          无任何 T1 后有效结局记录且未死亡 => 排除 (零随访);
 #          死亡无结局记录 => 删失于 死亡年-T1年-0.5
-#   [风险集] T0/T1 共同条目 ADL5 均=0
+#   [风险集] T0/T1 共同条目 ADL5 均=0; [v3] IADL4 独立风险集 T0/T1 均=0 (结局特异)
 #   [暴露] 与原 01 一致: 逐波 z, S=3域全需, O>=3/4域, Δ<=-k*SD(Δ), k=0.5/0.25
 # 输出: out/rebuild/panels_common.rds, panel CSV, strobe_flow_common.csv
 # =====================================================================
@@ -76,8 +76,8 @@ build <- function(name, cfg, k, dm) {
 
   # ---- 宽表: T0/T1 暴露 + 共同条目风险集 ----
   cmw <- cm[wave %in% c(cfg$w0, cfg$w1)]
-  a0 <- cmw[wave == cfg$w0, .(id_key, adl5_0 = adl5)]
-  a1 <- cmw[wave == cfg$w1, .(id_key, adl5_1 = adl5)]
+  a0 <- cmw[wave == cfg$w0, .(id_key, adl5_0 = adl5, iadl4_0 = iadl4)]
+  a1 <- cmw[wave == cfg$w1, .(id_key, adl5_1 = adl5, iadl4_1 = iadl4)]
   g0 <- L[wave == cfg$w0, .(id_key, S0 = S, O0 = O, age0 = age,
         z_grip0 = z_grip, z_gait0 = z_gait, z_cog0 = z_cog, z_bmi0 = z_bmi, ok0 = ok_n)]
   g1 <- L[wave == cfg$w1, .(id_key, S1 = S, O1 = O, age1 = age, female, educ, yrT1 = year,
@@ -148,6 +148,17 @@ build <- function(name, cfg, k, dm) {
     D[, `:=`(iadl_time = NA_real_, iadl_event = NA_integer_, iadl_died = NA, iadl_zero = NA,
              iadl_firstpos = NA_real_, iadl_lastneg = NA_real_, iadl_lastobs = NA_real_)]
   }
+  # [v3 修复] IADL 结局特异风险集: 仅 T0/T1 均无 IADL 困难者进入 IADL 分析
+  # (此前复用 ADL 风险集, T1 已患 IADL 困难者被误计为新发事件: HRS 249/ELSA 97 人,
+  #  其中 229 人被计为事件, 占 IADL 总事件 13.5%。外部审阅指出后修复)
+  # 实现: 不合格者 iadl_time/iadl_event 置 NA, 下游所有 IADL 分析按 NA 自动排除
+  if (name != "CHARLS") {
+    iadl_elig <- !is.na(D$iadl4_0) & !is.na(D$iadl4_1) & D$iadl4_0 == 0 & D$iadl4_1 == 0
+    n_iadl_elig <- sum(iadl_elig)
+    D[!iadl_elig, `:=`(iadl_time = NA_real_, iadl_event = NA_integer_)]
+  } else {
+    n_iadl_elig <- NA_integer_
+  }
   D <- D[(adl_time > 0 & !adl_zero)]                            # ADL 面板: 正随访且非零观察
   # [v2 新增] 死亡年份 + 家户聚类标识 (供 Fine-Gray 死亡时点修正与聚类稳健 SE)
   D[, death_year := if (!is.null(dytab)) dytab$dy[match(id_key, dytab$id_key)] else NA_real_]
@@ -155,7 +166,8 @@ build <- function(name, cfg, k, dm) {
   D[is.na(cluster), cluster := id_key]
   D[, `:=`(k = k, cohort = name)]
   list(D = D, cascade = data.table(cohort = name, t0 = n_t0, age50 = n_age, both = n_both,
-        ic_complete = n_ic, adl5_free = n_risk, zero_fu_drop = n_risk - nrow(D), final = nrow(D)))
+        ic_complete = n_ic, adl5_free = n_risk, zero_fu_drop = n_risk - nrow(D), final = nrow(D),
+        iadl_risk = if (name != "CHARLS") sum(!is.na(D$iadl_time)) else NA_integer_))
 }
 
 panels <- list(); casc <- list()
