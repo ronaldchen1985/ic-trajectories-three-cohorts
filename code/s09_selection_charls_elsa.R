@@ -84,7 +84,7 @@ for (nm in names(CFG)) {
 
   # ---- 排除原因分解: 直接复用主 STROBE 级联差分 (canonical, 与 r10 完全一致) ----
   CF <- fread("out/rebuild/strobe_flow_common.csv")
-  cf <- CF[cohort == nm]
+  cf <- CF[cohort == nm][1]   # 流程表按 k 值各有一行, 数值相同, 取首行
   rr <- data.table(
     reason = c("no_T1_participation", "IC_incomplete", "ADL_positive_T0T1", "zero_followup"),
     N = c(cf$age50 - cf$both, cf$both - cf$ic_complete, cf$ic_complete - cf$adl5_free, cf$zero_fu_drop))
