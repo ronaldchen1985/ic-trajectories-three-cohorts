@@ -1,6 +1,6 @@
 # =====================================================================
 # r13_robustness.R — 稳健性分析, 全部跟随主模型 M3 规格
-# Fine-Gray(M3) / PH检验(M3) / MI(m=20, M3) / E-value(原始+sqrt校正)
+# Fine-Gray(M3) / PH检验(M3) / MI(m=20, M3) / E-value(原始+常见结局HR→RR换算校正)
 # =====================================================================
 suppressMessages({library(data.table); library(survival); library(cmprsk); library(mice); library(metafor)})
 setDTthreads(4)
@@ -113,12 +113,16 @@ for (oc in unique(MI$outcome)) for (g in GRPS) {
 }
 MIM <- rbindlist(mim); fwrite(MIM, "out/rebuild/mi_common_meta.csv")
 
-# ---- E-value (主结果: meta_common_all M3) ----
+# ---- E-value (主结局: meta_common_all M3) ----
+# 常见结局 HR→RR 换算按 VanderWeele & Ding 2017 Table 2:
+#   RR ≈ (1 - 0.5^sqrt(HR)) / (1 - 0.5^(1/sqrt(HR)))   [HR >= 1]
+# (此前误用 sqrt(HR) — 该式是 OR 的换算, 不适用于 HR)
 ev_fun <- function(rr) rr + sqrt(rr*(rr-1))
+hr2rr <- function(hr) (1 - 0.5^sqrt(hr)) / (1 - 0.5^(1/sqrt(hr)))
 M3 <- fread("out/rebuild/meta_common_all.csv")[k == 0.5 & model == 3]
 EV <- M3[, .(outcome, group, HR = pooled_HR, lo)]
 EV[, eval_raw := ev_fun(HR)][, eval_ci := ev_fun(lo)]
-EV[, eval_sqrt := ev_fun(sqrt(HR))][, eval_sqrt_ci := ev_fun(sqrt(lo))]
+EV[, eval_hrcommon := ev_fun(hr2rr(HR))][, eval_hrcommon_ci := ev_fun(hr2rr(lo))]
 fwrite(EV, "out/rebuild/evalue_common.csv")
 
 cat("===== Fine-Gray M3 =====\n"); print(FG[, .(cohort, outcome, group, sHR = round(sHR,3),
