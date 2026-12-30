@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# 生成补充材料: eTable 1-5 -> supplement_v3.docx / .md (STROBE 详图已并入 Figure 1)
+# 生成补充材料: eTable 1-4 -> supplement_v2.docx / .md (STROBE 详图已并入 Figure 1)
 import io, os
 import pandas as pd
 import numpy as np
@@ -15,10 +15,10 @@ RB = BASE + r"\rebuild"
 OUT = r"D:\CHARLS\主观客观IC联合轨迹研究\主客观IC联合轨迹研究\新稿"
 
 def hrci(hr, lo, hi):
-    return "%.2f (%.2f\u2013%.2f)" % (hr, lo, hi)
+    return "%.2f (%.2f–%.2f)" % (hr, lo, hi)
 
 def pfmt(p):
-    if pd.isna(p): return "\u2014"
+    if pd.isna(p): return "—"
     return "<.001" if p < 0.001 else "%.3f" % p
 
 def i2fmt(x):
@@ -47,8 +47,8 @@ inc = pd.read_csv(RB + r"\increment_c.csv")
 smd = pd.read_csv(BASE + r"\hrs_halfsample_smd.csv")
 cmp_ = pd.read_csv(BASE + r"\hrs_halfsample_compare.csv")
 
-VARLAB = {"S1": "Decline threshold 0.25 \u00d7 SD of change distribution",
-          "S2_baselineSD": "Baseline-SD threshold (0.5 \u00d7 SD of T0 score)",
+VARLAB = {"S1": "Decline threshold 0.25 × SD of change distribution",
+          "S2_baselineSD": "Baseline-SD threshold (0.5 × SD of T0 score)",
           "S3_anchorT0": "T0-anchored standardisation",
           "S4_dropBMI": "Objective score excluding the BMI domain",
           "S5_complete4": "Complete four-domain objective scores at both waves",
@@ -62,7 +62,7 @@ VARLAB = {"S1": "Decline threshold 0.25 \u00d7 SD of change distribution",
 md = []
 md.append("# Supplementary Online Content\n")
 md.append("**Composition of Four-Year Change in Intrinsic Capacity Indicators and Subsequent Functional Difficulty in Three Ageing Cohorts**\n")
-md.append("All estimates follow the model-3 covariate specification (demographics, lifestyle, comorbidity, self-rated health, urban/rural residence in CHARLS, and baseline subjective [S0] and objective [O0] levels) unless noted. Pooled estimates use DerSimonian\u2013Laird random-effects meta-analysis across cohorts.\n")
+md.append("All estimates follow the model-3 covariate specification (demographics, lifestyle, comorbidity, self-rated health, urban/rural residence in CHARLS, and baseline subjective [S0] and objective [O0] levels) unless noted. Pooled estimates use DerSimonian–Laird random-effects meta-analysis across cohorts.\n")
 
 
 
@@ -107,7 +107,7 @@ rows = [("Age, mean (SD), y", "%.1f (%.1f)" % (inc_r.age_mean, inc_r.age_sd), "%
         ("Any ADL difficulty, %", "%.1f" % inc_r.adl_any_pct, "%.1f" % exc_r.adl_any_pct, smd[smd.variable=="adla_any"].SMD.iloc[0]),
         ("Grip-strength data missing, %", "%.1f" % inc_r.grip_miss_pct, "%.1f" % exc_r.grip_miss_pct, np.nan)]
 for a, b, c, s in rows:
-    md.append("| %s | %s | %s | %s |" % (a, b, c, "\u2014" if pd.isna(s) else "%.2f" % s))
+    md.append("| %s | %s | %s | %s |" % (a, b, c, "—" if pd.isna(s) else "%.2f" % s))
 md.append("\nNote: included corresponds exactly to the analytic sample (n = %s); the 66 participants with no post-T1 observation and no recorded death are classified among the age-eligible excluded (total excluded n = %s). Grip-strength data are missing for %.1f%% of excluded participants, consistent with the rotating half-sample design of physical performance measurement.\n" % (format(int(inc_r.n), ","), format(int(exc_r.n), ","), exc_r.grip_miss_pct))
 
 # ---- eTable 1b ----
@@ -132,7 +132,7 @@ sel_rows = [
     ("Any ADL difficulty, %", "%.1f" % ci.adl_any_pct, "%.1f" % ce.adl_any_pct, cs["adla_any"], "%.1f" % ei.adl_any_pct, "%.1f" % ee.adl_any_pct, es["adla_any"]),
     ("Grip-strength data missing, %", "%.1f" % ci.grip_miss_pct, "%.1f" % ce.grip_miss_pct, np.nan, "%.1f" % ei.grip_miss_pct, "%.1f" % ee.grip_miss_pct, np.nan)]
 for r in sel_rows:
-    md.append("| %s | %s | %s | %s | %s | %s | %s |" % (r[0], r[1], r[2], "\u2014" if pd.isna(r[3]) else "%.2f" % r[3], r[4], r[5], "\u2014" if pd.isna(r[6]) else "%.2f" % r[6]))
+    md.append("| %s | %s | %s | %s | %s | %s | %s |" % (r[0], r[1], r[2], "—" if pd.isna(r[3]) else "%.2f" % r[3], r[4], r[5], "—" if pd.isna(r[6]) else "%.2f" % r[6]))
 rc = rsn[rsn.cohort == "CHARLS"].set_index("reason").pct; re_ = rsn[rsn.cohort == "ELSA"].set_index("reason").pct
 md.append("\nNote: measured at T0 (CHARLS wave 1, ELSA wave 2); excluded = aged 50 years or older at T0 but not in the analytic sample. Exclusion reasons (mutually exclusive, cascade order)—CHARLS: incomplete IC at T0/T1, %.1f%%; no T1 participation, %.1f%%; ADL difficulty at T0/T1 (risk-set design), %.1f%%; zero post-T1 follow-up, %.1f%%. ELSA: no T1 participation, %.1f%%; incomplete IC, %.1f%%; ADL difficulty at T0/T1, %.1f%%; zero follow-up, %.1f%%. CES-D scales differ (CHARLS 0-30; ELSA 0-8). The ADL-difficulty contrast partly reflects the risk-set definition, which excludes prevalent cases by design.\n"
           % (rc["IC_incomplete"], rc["no_T1_participation"], rc["ADL_positive_T0T1"], rc["zero_followup"],
@@ -145,9 +145,9 @@ md.append("| Variant | Outcome | Concordant decline | Subjective-only | Objectiv
 md.append("|---|---|---|---|---|")
 def cell(df, oc, g):
     r = df[(df.outcome == oc) & (df.group == g)]
-    if not len(r): return "\u2014"
+    if not len(r): return "—"
     r = r.iloc[0]
-    return "%s; P=%s; I\u00b2=%s" % (hrci(r.pooled_HR, r.lo, r.hi), pfmt(r.p), i2fmt(r.I2))
+    return "%s; P=%s; I²=%s" % (hrci(r.pooled_HR, r.lo, r.hi), pfmt(r.p), i2fmt(r.I2))
 m3 = meta[(meta.model == 3)]
 s1 = m3[m3.k == 0.25]
 for oc, ocl in [("ADL5", "ADL5"), ("IADL4", "IADL4")]:
@@ -162,7 +162,7 @@ for oc in ["ADL5", "IADL4"]:
     md.append("| %s | %s | %s | %s | %s |" % ("Covariates measured at T0 (start of change window) instead of T1", oc, cell(t0m3, oc, GRPS[0]), cell(t0m3, oc, GRPS[1]), cell(t0m3, oc, GRPS[2])))
 
 md.append("\n### 2b. Household cluster-robust variance, pooled model-3 HR\n")
-md.append("| Outcome | Group | Pooled HR (95% CI), cluster-robust | I\u00b2 |")
+md.append("| Outcome | Group | Pooled HR (95% CI), cluster-robust | I² |")
 md.append("|---|---|---|---|")
 mc5 = mclu[mclu.k == 0.5]
 for oc in ["ADL5", "IADL4"]:
@@ -183,7 +183,7 @@ md.append("| Cohort | Outcome | Group | HR (95% CI) | P |")
 md.append("|---|---|---|---|---|")
 for _, r in mic.iterrows():
     md.append("| %s | %s | %s | %s | %s |" % (r.cohort, r.outcome.upper(), GLAB[r.group], hrci(r.HR, r.lo, r.hi), pfmt(r.p)))
-md.append("\nPooled (DL): " + "; ".join("%s %s %s (P=%s, I\u00b2=%s)" % (r.outcome.upper(), GLAB[r.group],
+md.append("\nPooled (DL): " + "; ".join("%s %s %s (P=%s, I²=%s)" % (r.outcome.upper(), GLAB[r.group],
           hrci(r.pooled_HR, r.lo, r.hi), pfmt(r.p), i2fmt(r.I2)) for _, r in mim.iterrows()) + "\n")
 
 md.append("\n### 2e. Proportional-hazards tests (Schoenfeld residuals, model 3)\n")
@@ -196,33 +196,34 @@ for (c, o), sub in ph.groupby(["cohort", "outcome"]):
 md.append("\nNote: no trajectory-group term violated the proportional-hazards assumption in any cohort or outcome.\n")
 
 md.append("\n### 2f. E-values for pooled model-3 estimates\n")
-md.append("| Outcome | Group | HR | E-value (raw) | E-value (CI bound) | E-value (sqrt-corrected) | E-value (sqrt, CI bound) |")
+md.append("| Outcome | Group | HR | E-value (raw) | E-value (CI bound) | E-value (HR converted) | E-value (converted, CI bound) |")
 md.append("|---|---|---|---|---|---|---|")
 for _, r in ev.iterrows():
     md.append("| %s | %s | %.2f | %.2f | %s | %.2f | %s |" % (r.outcome, GLAB[r.group], r.HR, r.eval_raw,
-              "\u2014" if pd.isna(r.eval_ci) else "%.2f" % r.eval_ci, r.eval_sqrt,
-              "\u2014" if pd.isna(r.eval_sqrt_ci) else "%.2f" % r.eval_sqrt_ci))
+              "—" if pd.isna(r.eval_ci) else "%.2f" % r.eval_ci, r.eval_hrcommon,
+              "—" if pd.isna(r.eval_hrcommon_ci) else "%.2f" % r.eval_hrcommon_ci))
+md.append("\nNote: raw E-values treat the HR as an approximate risk ratio. For these non-rare outcomes, HRs were additionally converted to approximate risk ratios using RR = (1 − 0.5^√HR)/(1 − 0.5^(1/√HR)) (VanderWeele & Ding 2017, Table 2) before applying the E-value formula.\n")
 
 md.append("\n### 2g. Interaction tests\n")
-md.append("Multiplicative (\u0394S \u00d7 \u0394O, continuous), pooled coefficients:\n")
-md.append("| Outcome | Term | Pooled beta (95% CI) | P | I\u00b2 |")
+md.append("Multiplicative (ΔS × ΔO, continuous), pooled coefficients:\n")
+md.append("| Outcome | Term | Pooled beta (95% CI) | P | I² |")
 md.append("|---|---|---|---|---|")
 for _, r in intm.iterrows():
-    md.append("| %s | %s | %.3f (%.3f\u2013%.3f) | %s | %s |" % (r.outcome.upper(), r.term, r.pooled_beta, r.lo, r.hi, pfmt(r.p), i2fmt(r.I2)))
+    md.append("| %s | %s | %.3f (%.3f–%.3f) | %s | %s |" % (r.outcome.upper(), r.term, r.pooled_beta, r.lo, r.hi, pfmt(r.p), i2fmt(r.I2)))
 md.append("\nAdditive interaction (RERI, delta method):\n")
 md.append("| Cohort | Outcome | RERI (95% CI) | P | AP |")
 md.append("|---|---|---|---|---|")
 for _, r in reri.iterrows():
-    md.append("| %s | %s | %.3f (%.3f\u2013%.3f) | %s | %.3f |" % (r.cohort, r.outcome.upper(), r.RERI, r["RERI_lo.V1"], r["RERI_hi.V1"], pfmt(r["RERI_p.V1"]), r.AP))
+    md.append("| %s | %s | %.3f (%.3f–%.3f) | %s | %.3f |" % (r.cohort, r.outcome.upper(), r.RERI, r["RERI_lo.V1"], r["RERI_hi.V1"], pfmt(r["RERI_p.V1"]), r.AP))
 
 md.append("\n### 2h. Incremental discrimination (10-fold cross-validated concordance)\n")
-md.append("| Cohort | Outcome | Model | C (apparent) | C (CV) | \u0394C (CV) vs base | LR P vs base |")
+md.append("| Cohort | Outcome | Model | C (apparent) | C (CV) | ΔC (CV) vs base | LR P vs base |")
 md.append("|---|---|---|---|---|---|---|")
-MLAB = {"base": "Covariates + S0/O0", "plusS": "+\u0394S", "plusO": "+\u0394O", "plusSO": "+\u0394S+\u0394O", "grp4": "+4-group indicator"}
+MLAB = {"base": "Covariates + S0/O0", "plusS": "+ΔS", "plusO": "+ΔO", "plusSO": "+ΔS+ΔO", "grp4": "+4-group indicator"}
 for _, r in inc.iterrows():
     md.append("| %s | %s | %s | %.3f | %.3f | %s | %s |" % (r.cohort, r.outcome.upper(), MLAB[r.model],
-              r.C_apparent, r.C_cv, "\u2014" if r.model == "base" else "%+.4f" % r.deltaC_cv,
-              "\u2014" if pd.isna(r.LR_p_vs_base) else pfmt(r.LR_p_vs_base)))
+              r.C_apparent, r.C_cv, "—" if r.model == "base" else "%+.4f" % r.deltaC_cv,
+              "—" if pd.isna(r.LR_p_vs_base) else pfmt(r.LR_p_vs_base)))
 
 # ---- 2i. Decision-relevant contrasts (reference: objective-only decline) ----
 ctm = pd.read_csv(RB + r"\contrast_vs_objonly_meta.csv")
@@ -233,7 +234,7 @@ md.append("|---|---|---|---|---|---|")
 def ccell(df, oc, g, coh=None):
     r = df[(df.outcome == oc) & (df.group == g)]
     if coh is not None: r = r[r.cohort == coh]
-    if not len(r): return "\u2014"
+    if not len(r): return "—"
     r = r.iloc[0]
     return "%s" % hrci(r.HR if coh is not None else r.pooled_HR, r.lo, r.hi)
 GLAB2 = {"concordant_decline": "Concordant decline", "subj_only": "Subjective-only decline", "stable": "Stable"}
@@ -270,9 +271,9 @@ md.append("\n## eTable 3. Exploratory multivariate latent class trajectory model
 md.append("Bivariate latent class linear mixed models jointly classifying all available waves of S and O (random intercept, class-specific slopes; class number by BIC). Classification uses post-T1 waves (level-plus-trend phenotype; subject to future-information leakage; reported as supportive context only, not used for inference). Cox models for the concordant-declining class are adjusted for age, sex and education only (model-1 covariates); these estimates are exploratory and not part of the primary model-3 specification.\n")
 md.append("| Cohort | Classes | Class sizes | Class slopes (S / O per wave) | ADL HR (95% CI) for concordant-declining class | BIC (ng=2 vs ng=1) |")
 md.append("|---|---|---|---|---|---|")
-md.append("| HRS | 2 (ng=3 not convergent) | stable 3599 / concordant-declining 349 | stable: +0.008 / \u22120.010; declining: \u22120.079 / \u22120.041 | 1.87 (1.58\u20132.20); P<.001 | 193 861 vs 195 837 |")
-md.append("| ELSA | 2 (ng=3 not convergent) | stable 3238 / concordant-declining 478 | stable: +0.005 / \u22120.005; declining: \u22120.068 / \u22120.033 | 1.97 (1.71\u20132.27); P<.001 | 105 450 vs 106 536 |")
-md.append("| CHARLS | ng=2 not convergent (objective measures at 3 waves only) | \u2014 | \u2014 | not estimable | \u2014 |")
+md.append("| HRS | 2 (ng=3 not convergent) | stable 3599 / concordant-declining 349 | stable: +0.008 / −0.010; declining: −0.079 / −0.041 | 1.87 (1.58–2.20); P<.001 | 193 861 vs 195 837 |")
+md.append("| ELSA | 2 (ng=3 not convergent) | stable 3238 / concordant-declining 478 | stable: +0.005 / −0.005; declining: −0.068 / −0.033 | 1.97 (1.71–2.27); P<.001 | 105 450 vs 106 536 |")
+md.append("| CHARLS | ng=2 not convergent (objective measures at 3 waves only) | — | — | not estimable | — |")
 
 # ---- eTable 4. Domain-matched cognition sub-analysis ----
 cmm = pd.read_csv(RB + r"\cog_matched_meta.csv")
@@ -296,7 +297,7 @@ cvs_l = pd.read_csv(RB + r"\composite_vs_streams_lrt.csv")
 cvh = pd.read_csv(RB + r"\current_vs_history_c.csv")
 md.append("\n## eTable 5. Post-registration exploratory analyses\n")
 md.append("\n### 5a. Fixed-weight composite change score vs freely varying composition (dual-baseline specification)\n")
-md.append("| Cohort | Outcome | AIC (composite) | AIC (free composition) | C, CV (composite) | C, CV (free) | \u0394C, CV | Composition HR (95% CI) | LR P | LR P (equal weights) | LR P (baseline-composite-only spec) |")
+md.append("| Cohort | Outcome | AIC (composite) | AIC (free composition) | C, CV (composite) | C, CV (free) | ΔC, CV | Composition HR (95% CI) | LR P | LR P (equal weights) | LR P (baseline-composite-only spec) |")
 md.append("|---|---|---|---|---|---|---|---|---|---|---|")
 for _, r in cvs_l.iterrows():
     cc = cvs_c[(cvs_c.cohort == r.cohort) & (cvs_c.outcome == r.outcome)]
@@ -308,15 +309,15 @@ for _, r in cvs_l.iterrows():
         pfmt(r.LR_p_equal_weight), pfmt(r.LR_p_v1_spec)))
 md.append("\nNote: all models include model-3 covariates, baseline subjective (S0) and objective (O0) levels, and the fixed-weight composite change (dIC = [3dS + 4dO]/7); the free-composition model enters dS and dO separately. Composition HR is per 1-unit increase in dS - dO (higher values = relatively preserved subjective indicators and relatively greater objective-stream deterioration); P values are likelihood-ratio tests. The baseline-composite-only specification (controlling IC0 instead of S0 and O0 separately) is shown for transparency only; estimates are specification-sensitive and the dual-baseline specification is the formal one. C, CV = 10-fold cross-validated concordance.\n")
 md.append("\n### 5b. Four-year change history beyond current (T1) capacity levels\n")
-md.append("| Cohort | Outcome | Model | AIC | C (apparent) | C (CV) | \u0394C (CV) vs base | LR P vs base |")
+md.append("| Cohort | Outcome | Model | AIC | C (apparent) | C (CV) | ΔC (CV) vs base | LR P vs base |")
 md.append("|---|---|---|---|---|---|---|---|")
 HLAB = {"base": "T1 levels (S1 + O1) + covariates", "plusS": "+ subjective change (dS)",
         "plusO": "+ objective change (dO)", "plusSO": "+ both change scores"}
 for _, r in cvh.iterrows():
     md.append("| %s | %s | %s | %.0f | %.4f | %.4f | %s | %s |" % (
         r.cohort, r.outcome.upper(), HLAB[r.model], r.AIC, r.C_apparent, r.C_cv,
-        "\u2014" if r.model == "base" else "%+.4f" % r.deltaC_cv_vs_base,
-        "\u2014" if pd.isna(r.LR_p_vs_base) else pfmt(r.LR_p_vs_base)))
+        "—" if r.model == "base" else "%+.4f" % r.deltaC_cv_vs_base,
+        "—" if pd.isna(r.LR_p_vs_base) else pfmt(r.LR_p_vs_base)))
 md.append("\nNote: base model contains current (T1) subjective and objective levels plus model-3 covariates; change scores are dS, dO (T1 - T0). All models use the same sample within each cohort-outcome pair. This analysis differs from eTable 2h, which benchmarks increments over baseline (T0) levels.\n")
 
 io.open(OUT + r"\supplement_v3.md", "w", encoding="utf-8").write("\n".join(md))
@@ -363,7 +364,7 @@ def add_table(rows):
     doc.add_paragraph("")
 doc.add_heading("Supplementary Online Content", level=0)
 doc.add_paragraph("Composition of Four-Year Change in Intrinsic Capacity Indicators and Subsequent Functional Difficulty in Three Ageing Cohorts")
-doc.add_paragraph("All estimates follow the model-3 covariate specification unless noted. Pooled estimates use DerSimonian\u2013Laird random-effects meta-analysis across cohorts.")
+doc.add_paragraph("All estimates follow the model-3 covariate specification unless noted. Pooled estimates use DerSimonian–Laird random-effects meta-analysis across cohorts.")
 
 
 doc.add_heading("eMethods. Supplementary methods", level=1)
@@ -378,7 +379,7 @@ for a, b, c, s in [("Age, mean (SD), y", "%.1f (%.1f)" % (inc_r.age_mean, inc_r.
         ("Depressive symptoms (CES-D), mean", "%.2f" % inc_r.cesd_mean, "%.2f" % exc_r.cesd_mean, smd[smd.variable=="cesd10"].SMD.iloc[0]),
         ("Any ADL difficulty, %", "%.1f" % inc_r.adl_any_pct, "%.1f" % exc_r.adl_any_pct, smd[smd.variable=="adla_any"].SMD.iloc[0]),
         ("Grip-strength data missing, %", "%.1f" % inc_r.grip_miss_pct, "%.1f" % exc_r.grip_miss_pct, np.nan)]:
-    rows.append([a, b, c, "\u2014" if pd.isna(s) else "%.2f" % s])
+    rows.append([a, b, c, "—" if pd.isna(s) else "%.2f" % s])
 add_table(rows)
 doc.add_paragraph("Note: included corresponds exactly to the analytic sample (n = %s); the 66 participants with no post-T1 observation and no recorded death are classified among the age-eligible excluded (total excluded n = %s). Grip-strength data are missing for %.1f%% of excluded participants, consistent with the rotating half-sample design of physical performance measurement." % (format(int(inc_r.n), ","), format(int(exc_r.n), ","), exc_r.grip_miss_pct))
 
@@ -386,14 +387,14 @@ doc.add_heading("eTable 1b. CHARLS and ELSA selection: included vs age-eligible 
 rows = [["Characteristic", "CHARLS included (n=%s)" % format(int(ci.n), ","), "CHARLS excluded (n=%s)" % format(int(ce.n), ","), "SMD",
          "ELSA included (n=%s)" % format(int(ei.n), ","), "ELSA excluded (n=%s)" % format(int(ee.n), ","), "SMD"]]
 for r in sel_rows:
-    rows.append([r[0], r[1], r[2], "\u2014" if pd.isna(r[3]) else "%.2f" % r[3], r[4], r[5], "\u2014" if pd.isna(r[6]) else "%.2f" % r[6]])
+    rows.append([r[0], r[1], r[2], "—" if pd.isna(r[3]) else "%.2f" % r[3], r[4], r[5], "—" if pd.isna(r[6]) else "%.2f" % r[6]])
 add_table(rows)
-doc.add_paragraph("Note: measured at T0. Exclusion reasons (cascade order)\u2014CHARLS: incomplete IC %.1f%%; no T1 participation %.1f%%; ADL difficulty at T0/T1 (risk-set design) %.1f%%; zero follow-up %.1f%%. ELSA: no T1 participation %.1f%%; incomplete IC %.1f%%; ADL difficulty at T0/T1 %.1f%%; zero follow-up %.1f%%. CES-D scales differ (CHARLS 0-30; ELSA 0-8). The ADL-difficulty contrast partly reflects the risk-set definition."
+doc.add_paragraph("Note: measured at T0. Exclusion reasons (cascade order)—CHARLS: incomplete IC %.1f%%; no T1 participation %.1f%%; ADL difficulty at T0/T1 (risk-set design) %.1f%%; zero follow-up %.1f%%. ELSA: no T1 participation %.1f%%; incomplete IC %.1f%%; ADL difficulty at T0/T1 %.1f%%; zero follow-up %.1f%%. CES-D scales differ (CHARLS 0-30; ELSA 0-8). The ADL-difficulty contrast partly reflects the risk-set definition."
           % (rc["IC_incomplete"], rc["no_T1_participation"], rc["ADL_positive_T0T1"], rc["zero_followup"],
              re_["no_T1_participation"], re_["IC_incomplete"], re_["ADL_positive_T0T1"], re_["zero_followup"]))
 
 doc.add_heading("eTable 2. Robustness and sensitivity analyses (model-3 specification)", level=1)
-doc.add_heading("2a. Exposure/outcome definition variants, pooled HR (95% CI); P; I\u00b2", level=2)
+doc.add_heading("2a. Exposure/outcome definition variants, pooled HR (95% CI); P; I²", level=2)
 rows = [["Variant", "Outcome"] + [GLAB[g] for g in GRPS]]
 for oc in ["ADL5", "IADL4"]:
     rows.append([VARLAB["S1"], oc, cell(s1, oc, GRPS[0]), cell(s1, oc, GRPS[1]), cell(s1, oc, GRPS[2])])
@@ -408,7 +409,7 @@ for oc in ["ADL5", "IADL4"]:
 add_table(rows)
 
 doc.add_heading("2b. Household cluster-robust variance, pooled model-3 HR", level=2)
-rows = [["Outcome", "Group", "Pooled HR (95% CI), cluster-robust", "I\u00b2"]]
+rows = [["Outcome", "Group", "Pooled HR (95% CI), cluster-robust", "I²"]]
 for oc in ["ADL5", "IADL4"]:
     for g in GRPS:
         r = mc5[(mc5.outcome == oc) & (mc5.group == g)].iloc[0]
@@ -427,7 +428,7 @@ rows = [["Cohort", "Outcome", "Group", "HR (95% CI)", "P"]]
 for _, r in mic.iterrows():
     rows.append([r.cohort, r.outcome.upper(), GLAB[r.group], hrci(r.HR, r.lo, r.hi), pfmt(r.p)])
 add_table(rows)
-doc.add_paragraph("Pooled (DL): " + "; ".join("%s %s %s (P=%s, I\u00b2=%s)" % (r.outcome.upper(), GLAB[r.group],
+doc.add_paragraph("Pooled (DL): " + "; ".join("%s %s %s (P=%s, I²=%s)" % (r.outcome.upper(), GLAB[r.group],
       hrci(r.pooled_HR, r.lo, r.hi), pfmt(r.p), i2fmt(r.I2)) for _, r in mim.iterrows()))
 
 doc.add_heading("2e. Proportional-hazards tests (Schoenfeld residuals, model 3)", level=2)
@@ -440,29 +441,30 @@ add_table(rows)
 doc.add_paragraph("Note: no trajectory-group term violated the proportional-hazards assumption in any cohort or outcome.")
 
 doc.add_heading("2f. E-values for pooled model-3 estimates", level=2)
-rows = [["Outcome", "Group", "HR", "E-value (raw)", "E-value (CI bound)", "E-value (sqrt)", "E-value (sqrt, CI bound)"]]
+rows = [["Outcome", "Group", "HR", "E-value (raw)", "E-value (CI bound)", "E-value (HR converted)", "E-value (converted, CI bound)"]]
 for _, r in ev.iterrows():
     rows.append([r.outcome, GLAB[r.group], "%.2f" % r.HR, "%.2f" % r.eval_raw,
-                 "\u2014" if pd.isna(r.eval_ci) else "%.2f" % r.eval_ci, "%.2f" % r.eval_sqrt,
-                 "\u2014" if pd.isna(r.eval_sqrt_ci) else "%.2f" % r.eval_sqrt_ci])
+                 "—" if pd.isna(r.eval_ci) else "%.2f" % r.eval_ci, "%.2f" % r.eval_hrcommon,
+                 "—" if pd.isna(r.eval_hrcommon_ci) else "%.2f" % r.eval_hrcommon_ci])
+doc.add_paragraph("Note: raw E-values treat the HR as an approximate risk ratio. For these non-rare outcomes, HRs were additionally converted to approximate risk ratios using RR = (1 − 0.5^√HR)/(1 − 0.5^(1/√HR)) (VanderWeele & Ding 2017, Table 2) before applying the E-value formula.")
 add_table(rows)
 
 doc.add_heading("2g. Interaction tests", level=2)
-rows = [["Outcome", "Term", "Pooled beta (95% CI)", "P", "I\u00b2"]]
+rows = [["Outcome", "Term", "Pooled beta (95% CI)", "P", "I²"]]
 for _, r in intm.iterrows():
-    rows.append([r.outcome.upper(), r.term, "%.3f (%.3f\u2013%.3f)" % (r.pooled_beta, r.lo, r.hi), pfmt(r.p), i2fmt(r.I2)])
+    rows.append([r.outcome.upper(), r.term, "%.3f (%.3f–%.3f)" % (r.pooled_beta, r.lo, r.hi), pfmt(r.p), i2fmt(r.I2)])
 add_table(rows)
 rows = [["Cohort", "Outcome", "RERI (95% CI)", "P", "AP"]]
 for _, r in reri.iterrows():
-    rows.append([r.cohort, r.outcome.upper(), "%.3f (%.3f\u2013%.3f)" % (r.RERI, r["RERI_lo.V1"], r["RERI_hi.V1"]), pfmt(r["RERI_p.V1"]), "%.3f" % r.AP])
+    rows.append([r.cohort, r.outcome.upper(), "%.3f (%.3f–%.3f)" % (r.RERI, r["RERI_lo.V1"], r["RERI_hi.V1"]), pfmt(r["RERI_p.V1"]), "%.3f" % r.AP])
 add_table(rows)
 
 doc.add_heading("2h. Incremental discrimination (10-fold cross-validated concordance)", level=2)
-rows = [["Cohort", "Outcome", "Model", "C (apparent)", "C (CV)", "\u0394C (CV) vs base", "LR P vs base"]]
+rows = [["Cohort", "Outcome", "Model", "C (apparent)", "C (CV)", "ΔC (CV) vs base", "LR P vs base"]]
 for _, r in inc.iterrows():
     rows.append([r.cohort, r.outcome.upper(), MLAB[r.model], "%.3f" % r.C_apparent, "%.3f" % r.C_cv,
-                 "\u2014" if r.model == "base" else "%+.4f" % r.deltaC_cv,
-                 "\u2014" if pd.isna(r.LR_p_vs_base) else pfmt(r.LR_p_vs_base)])
+                 "—" if r.model == "base" else "%+.4f" % r.deltaC_cv,
+                 "—" if pd.isna(r.LR_p_vs_base) else pfmt(r.LR_p_vs_base)])
 add_table(rows)
 
 doc.add_heading("2i. Decision-relevant contrasts, model-3 HR vs objective-only decline", level=2)
@@ -491,9 +493,9 @@ add_table(rows)
 doc.add_heading("eTable 3. Exploratory multivariate latent class trajectory models (multlcmm)", level=1)
 doc.add_paragraph("Bivariate latent class linear mixed models jointly classifying all available waves of S and O (random intercept, class-specific slopes; class number by BIC). Classification uses post-T1 waves (level-plus-trend phenotype; subject to future-information leakage; reported as supportive context only, not used for inference). Cox models for the concordant-declining class are adjusted for age, sex and education only (model-1 covariates); these estimates are exploratory and not part of the primary model-3 specification.")
 rows = [["Cohort", "Classes", "Class sizes", "Class slopes (S/O per wave)", "ADL HR (95% CI), declining class", "BIC (ng=2 vs ng=1)"],
-        ["HRS", "2 (ng=3 not convergent)", "stable 3599 / declining 349", "stable: +0.008/\u22120.010; declining: \u22120.079/\u22120.041", "1.87 (1.58\u20132.20); P<.001", "193 861 vs 195 837"],
-        ["ELSA", "2 (ng=3 not convergent)", "stable 3238 / declining 478", "stable: +0.005/\u22120.005; declining: \u22120.068/\u22120.033", "1.97 (1.71\u20132.27); P<.001", "105 450 vs 106 536"],
-        ["CHARLS", "ng=2 not convergent", "\u2014", "\u2014", "not estimable", "\u2014"]]
+        ["HRS", "2 (ng=3 not convergent)", "stable 3599 / declining 349", "stable: +0.008/−0.010; declining: −0.079/−0.041", "1.87 (1.58–2.20); P<.001", "193 861 vs 195 837"],
+        ["ELSA", "2 (ng=3 not convergent)", "stable 3238 / declining 478", "stable: +0.005/−0.005; declining: −0.068/−0.033", "1.97 (1.71–2.27); P<.001", "105 450 vs 106 536"],
+        ["CHARLS", "ng=2 not convergent", "—", "—", "not estimable", "—"]]
 add_table(rows)
 
 doc.add_heading("eTable 4. Domain-matched cognition sub-analysis: self-rated memory vs cognitive test performance, model-3 HR", level=1)
@@ -508,7 +510,7 @@ doc.add_paragraph("Note: trajectory classification repeated within the cognition
 
 doc.add_heading("eTable 5. Post-registration exploratory analyses", level=1)
 doc.add_heading("5a. Fixed-weight composite change score vs freely varying composition (dual-baseline specification)", level=2)
-rows = [["Cohort", "Outcome", "AIC (composite)", "AIC (free)", "C, CV (composite)", "C, CV (free)", "\u0394C, CV",
+rows = [["Cohort", "Outcome", "AIC (composite)", "AIC (free)", "C, CV (composite)", "C, CV (free)", "ΔC, CV",
          "Composition HR (95% CI)", "LR P", "LR P (equal weights)", "LR P (baseline-composite-only spec)"]]
 for _, r in cvs_l.iterrows():
     cc = cvs_c[(cvs_c.cohort == r.cohort) & (cvs_c.outcome == r.outcome)]
@@ -521,11 +523,11 @@ add_table(rows)
 doc.add_paragraph("Note: all models include model-3 covariates, baseline subjective (S0) and objective (O0) levels, and the fixed-weight composite change (dIC = [3dS + 4dO]/7); the free-composition model enters dS and dO separately. Composition HR is per 1-unit increase in dS - dO (higher values = relatively preserved subjective indicators and relatively greater objective-stream deterioration); P values are likelihood-ratio tests. The baseline-composite-only specification (controlling IC0 instead of S0 and O0 separately) is shown for transparency only; estimates are specification-sensitive and the dual-baseline specification is the formal one. C, CV = 10-fold cross-validated concordance.")
 
 doc.add_heading("5b. Four-year change history beyond current (T1) capacity levels", level=2)
-rows = [["Cohort", "Outcome", "Model", "AIC", "C (apparent)", "C (CV)", "\u0394C (CV) vs base", "LR P vs base"]]
+rows = [["Cohort", "Outcome", "Model", "AIC", "C (apparent)", "C (CV)", "ΔC (CV) vs base", "LR P vs base"]]
 for _, r in cvh.iterrows():
     rows.append([r.cohort, r.outcome.upper(), HLAB[r.model], "%.0f" % r.AIC, "%.4f" % r.C_apparent, "%.4f" % r.C_cv,
-                 "\u2014" if r.model == "base" else "%+.4f" % r.deltaC_cv_vs_base,
-                 "\u2014" if pd.isna(r.LR_p_vs_base) else pfmt(r.LR_p_vs_base)])
+                 "—" if r.model == "base" else "%+.4f" % r.deltaC_cv_vs_base,
+                 "—" if pd.isna(r.LR_p_vs_base) else pfmt(r.LR_p_vs_base)])
 add_table(rows)
 doc.add_paragraph("Note: base model contains current (T1) subjective and objective levels plus model-3 covariates; change scores are dS, dO (T1 - T0). All models use the same sample within each cohort-outcome pair. This analysis differs from eTable 2h, which benchmarks increments over baseline (T0) levels.")
 
