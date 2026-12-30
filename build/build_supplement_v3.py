@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# 生成补充材料: eTable 1-5 -> supplement_v3.docx / .md (STROBE 详图已并入 Figure 1)
+# 生成补充材料: eTable 1-4 -> supplement_v2.docx / .md (STROBE 详图已并入 Figure 1)
 import io, os
 import pandas as pd
 import numpy as np
@@ -196,12 +196,13 @@ for (c, o), sub in ph.groupby(["cohort", "outcome"]):
 md.append("\nNote: no trajectory-group term violated the proportional-hazards assumption in any cohort or outcome.\n")
 
 md.append("\n### 2f. E-values for pooled model-3 estimates\n")
-md.append("| Outcome | Group | HR | E-value (raw) | E-value (CI bound) | E-value (sqrt-corrected) | E-value (sqrt, CI bound) |")
+md.append("| Outcome | Group | HR | E-value (raw) | E-value (CI bound) | E-value (HR converted) | E-value (converted, CI bound) |")
 md.append("|---|---|---|---|---|---|---|")
 for _, r in ev.iterrows():
     md.append("| %s | %s | %.2f | %.2f | %s | %.2f | %s |" % (r.outcome, GLAB[r.group], r.HR, r.eval_raw,
-              "\u2014" if pd.isna(r.eval_ci) else "%.2f" % r.eval_ci, r.eval_sqrt,
-              "\u2014" if pd.isna(r.eval_sqrt_ci) else "%.2f" % r.eval_sqrt_ci))
+              "\u2014" if pd.isna(r.eval_ci) else "%.2f" % r.eval_ci, r.eval_hrcommon,
+              "\u2014" if pd.isna(r.eval_hrcommon_ci) else "%.2f" % r.eval_hrcommon_ci))
+md.append("\nNote: raw E-values treat the HR as an approximate risk ratio. For these non-rare outcomes, HRs were additionally converted to approximate risk ratios using RR = (1 − 0.5^√HR)/(1 − 0.5^(1/√HR)) (VanderWeele & Ding 2017, Table 2) before applying the E-value formula.\n")
 
 md.append("\n### 2g. Interaction tests\n")
 md.append("Multiplicative (\u0394S \u00d7 \u0394O, continuous), pooled coefficients:\n")
@@ -440,11 +441,12 @@ add_table(rows)
 doc.add_paragraph("Note: no trajectory-group term violated the proportional-hazards assumption in any cohort or outcome.")
 
 doc.add_heading("2f. E-values for pooled model-3 estimates", level=2)
-rows = [["Outcome", "Group", "HR", "E-value (raw)", "E-value (CI bound)", "E-value (sqrt)", "E-value (sqrt, CI bound)"]]
+rows = [["Outcome", "Group", "HR", "E-value (raw)", "E-value (CI bound)", "E-value (HR converted)", "E-value (converted, CI bound)"]]
 for _, r in ev.iterrows():
     rows.append([r.outcome, GLAB[r.group], "%.2f" % r.HR, "%.2f" % r.eval_raw,
-                 "\u2014" if pd.isna(r.eval_ci) else "%.2f" % r.eval_ci, "%.2f" % r.eval_sqrt,
-                 "\u2014" if pd.isna(r.eval_sqrt_ci) else "%.2f" % r.eval_sqrt_ci])
+                 "\u2014" if pd.isna(r.eval_ci) else "%.2f" % r.eval_ci, "%.2f" % r.eval_hrcommon,
+                 "\u2014" if pd.isna(r.eval_hrcommon_ci) else "%.2f" % r.eval_hrcommon_ci])
+doc.add_paragraph("Note: raw E-values treat the HR as an approximate risk ratio. For these non-rare outcomes, HRs were additionally converted to approximate risk ratios using RR = (1 − 0.5^√HR)/(1 − 0.5^(1/√HR)) (VanderWeele & Ding 2017, Table 2) before applying the E-value formula.")
 add_table(rows)
 
 doc.add_heading("2g. Interaction tests", level=2)
