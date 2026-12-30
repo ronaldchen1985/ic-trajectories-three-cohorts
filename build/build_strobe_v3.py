@@ -22,7 +22,7 @@ ITEMS = [
  ("4  Study design", "Present key elements of study design early in the paper",
   "Methods, \u201cStudy Design and Data Sources\u201d (harmonised three-cohort design; landmark analysis anchored at T1; cohort-specific models pooled by random-effects meta-analysis)"),
  ("5  Setting", "Describe the setting, locations, and relevant dates, including periods of recruitment, exposure, follow-up, and data collection",
-  "Methods, \u201cStudy Design and Data Sources\u201d (CHARLS 2011\u20132023; HRS 2006/2008\u20132020; ELSA 2004/2005\u20132022/2023; T0/T1 windows and follow-up waves per cohort)"),
+  "Methods, \u201cStudy Design and Data Sources\u201d (CHARLS 2011\u20132023; HRS 2006\u20132020; ELSA 2004\u20132021; T0/T1 windows and follow-up waves per cohort)"),
  ("6  Participants", "(a) Give the eligibility criteria, and the sources and methods of selection of participants. Describe methods of follow-up",
   "Methods, \u201cParticipants\u201d (uniform eligibility cascade; outcome-specific risk sets); Results, Figure 1 (stepwise counts and reasons, including nested IADL subsamples); outcome follow-up from harmonised wave files"),
  ("", "(b) For matched studies, give matching criteria and number of exposed and unexposed",
