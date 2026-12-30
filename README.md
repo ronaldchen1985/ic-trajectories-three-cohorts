@@ -29,7 +29,7 @@ The analysis pipeline starts from participant-level intermediate files under `da
 
 `covar_extract_t0.py` and `extract_slfmem.py` regenerate the T0-covariate and self-rated-memory inputs from the harmonized products.
 
-T0/T1 wave anchors: CHARLS W1 (2011) / W3 (2015), follow-up W4–W6; HRS W8 (2006/2008) / W10 (2010/2012), follow-up through W15; ELSA W2 (2004/2005) / W4 (2008/2009), follow-up through W10.
+T0/T1 wave anchors: CHARLS W1 (2011) / W3 (2015), follow-up W4–W6 (through 2023); HRS W8 (2006) / W10 (2010), follow-up through W15 (2020); ELSA W2 (2004) / W4 (2008), follow-up through W10 (2021).
 
 ## 2. Software requirements
 
@@ -68,12 +68,14 @@ Run from the pipeline working directory (the directory containing `data/`; scrip
 | S | `code/s07_strobe.R` | STROBE flow counts cross-check |
 | S | `code/s08_multlcmm.R` | **Exploratory**: multivariate latent-class joint trajectory models (supportive context only) |
 | F | `build/make_figures_v3.py` | Figure 1 (STROBE flow with nested IADL risk sets) and Figure 2 (M3 forest plot), PNG 300 dpi + vector PDF |
-| F | `build/md2docx_v2.py`, `build/build_strobe.py`, `build/build_supplement_v3.py`, `build/md2docx_cover.py` | Submission documents: manuscript DOCX, STROBE checklist DOCX, supplementary online content DOCX, cover letter DOCX |
+| F | `build/md2docx_v3.py`, `build/build_strobe_v3.py`, `build/build_supplement_v3.py`, `build/md2docx_cover.py` | Submission documents: manuscript DOCX, STROBE checklist DOCX, supplementary online content DOCX, cover letter DOCX (`md2docx_v2.py` / `build_strobe.py` kept for provenance) |
 
 > Debugging/verification scratch scripts (files prefixed `_dbg`, `verify_*`, `s08_debug*`) are intentionally **not** part of this repository; every reported number regenerates from the scripts above alone.
 
 ## 4. Reproducibility notes
 
 - Primary pooled estimates (M3, k = 0.5 SD, DL): ADL concordant decline HR 1.35 (95% CI 1.14–1.60), subjective-only 1.19 (1.08–1.31), objective-only 1.12 (0.97–1.29); IADL (outcome-specific nested risk sets) 1.58 (1.34–1.87), 1.17 (1.00–1.38), 1.46 (1.27–1.67).
+- Some scripts set local absolute working-directory paths (e.g. `D:/CHARLS/...`) near the top; point them at the local folder containing `data/` before running.
 - The analysis plan is retrospectively registered on the Open Science Framework (DOI: 10.17605/OSF.IO/FX5GN).
+- The frozen code version accompanying the European Journal of Epidemiology submission is pinned at branch `eje-submission-v3`.
 - Funding: "Stroke Prevention and Treatment Technology Research" project (WKZX2023CZ0303), Medical and Health Science and Technology Development Research Center, National Health Commission of China.
