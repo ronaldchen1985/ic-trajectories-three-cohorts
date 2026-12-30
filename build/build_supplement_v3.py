@@ -71,7 +71,7 @@ EMETHODS = """## eMethods. Supplementary methods
 
 **Indicator items.** Self-rated vision and hearing used 5- or 6-level responses (reverse-coded); depressive symptoms used the 8- or 10-item Center for Epidemiologic Studies Depression scale (sign-reversed). Grip strength used the dominant hand; gait speed used a timed walk (sign-reversed where recorded as time). Cognitive performance was the mean of z-standardised immediate word recall and serial-7s subtraction in CHARLS and HRS, and of immediate word recall and date orientation in ELSA; when only one test was available, that test alone was used. All three subjective domains were required non-missing; at least three of four objective domains were required. Body mass index was treated linearly (higher coded as better capacity) to preserve a harmonised four-domain objective score; sensitivity analyses excluding this domain and requiring complete four-domain scores are reported in eTable 2.
 
-**Event times and censoring.** Event times were assigned to the midpoint between the last observed difficulty-free wave and the first positive wave; waves with missing outcome data contributed no observation time; non-events were censored at the last observed outcome wave or at death. Alternative conventions (first positive wave [right edge] and a fixed 0.5-year offset) were examined in sensitivity analyses (eTable 2).
+**Event times and censoring.** Event times were assigned to the midpoint between the last observed difficulty-free wave and the first positive wave; waves with missing outcome measurements were omitted when locating the last negative and first positive assessments; non-events were censored at the last observed outcome wave or at death. Alternative conventions (first positive wave [right edge] and a fixed 0.5-year offset) were examined in sensitivity analyses (eTable 2).
 
 **Cardiovascular outcomes.** Incident cardiovascular events (composite, stroke, heart disease) were constructed from the same harmonised follow-up structure as the functional outcomes, using cohort-specific self-reported physician diagnoses.
 
@@ -87,7 +87,7 @@ EMETHODS = """## eMethods. Supplementary methods
 
 **Competing risks.** Fine-Gray subdistribution hazard models used the model-3 covariate set with all-cause death as the competing event. ELSA registry linkage covered deaths registered through 2012 only; analyses truncating ELSA follow-up at 2012 are reported in eTable 2k.
 
-**Small-sample meta-analytic inference.** Hartung-Knapp-Sidik-Jonkman adjustment is reported only for cells with three contributing cohorts (ADL outcomes); with two cohorts (IADL outcomes) the adjustment has a single degree of freedom and yields uninterpretable intervals. Restricted-maximum-likelihood pooled estimates were identical to DerSimonian-Laird estimates to two decimal places in all cells.
+**Small-sample meta-analytic inference.** Hartung-Knapp-Sidik-Jonkman adjustment is reported only for cells with three contributing cohorts (ADL outcomes); for the two-cohort IADL outcomes we report cohort-specific estimates alongside the pooled estimates. Restricted-maximum-likelihood pooled estimates were identical to DerSimonian-Laird estimates to two decimal places in all cells.
 
 **Latent class trajectory models.** Bivariate latent class linear mixed models jointly classified all available waves of S and O (random intercept, class-specific slopes; class number by BIC). Because post-T1 waves enter classification, these models characterise a level-plus-trend phenotype with potential future-information leakage and are reported only as supportive context (eTable 3).
 """
@@ -193,7 +193,7 @@ for (c, o), sub in ph.groupby(["cohort", "outcome"]):
     g = sub[sub.term == "GLOBAL"].iloc[0]
     flagged = ", ".join("%s (P=%s)" % (r.term, pfmt(r.p)) for _, r in sub[(sub.term != "GLOBAL") & (sub.p < 0.05)].iterrows()) or "none"
     md.append("| %s | %s | %.1f (%d) | %s | %s |" % (c, o.upper(), g.chisq, g.df, pfmt(g.p), flagged))
-md.append("\nNote: no trajectory-group term violated the proportional-hazards assumption in any cohort or outcome.\n")
+md.append("\nNote: Schoenfeld tests showed no clear evidence of non-proportional hazards for the change-group terms in any cohort or outcome.\n")
 
 md.append("\n### 2f. E-values for pooled model-3 estimates\n")
 md.append("| Outcome | Group | HR | E-value (raw) | E-value (CI bound) | E-value (HR converted) | E-value (converted, CI bound) |")
@@ -289,7 +289,7 @@ for oc in ["ADL5", "IADL4"]:
         md.append("| %s | %s | %s | %s | %s | %s |" % (oc, GLAB[g], pooled,
                   ccell(cmc, oc, g, "CHARLS"), ccell(cmc, oc, g, "HRS"), ccell(cmc, oc, g, "ELSA")))
 vtxt = ", ".join("%s %d/%d" % (r.cohort, r.n_complete, r.n_panel) for _, r in cmv.iterrows())
-md.append("\nNote: four-group trajectory classification repeated within the cognition domain only (threshold 0.5 SD of the change distribution; same model-3 covariates plus baseline self-rated memory and cognitive-test z scores). Complete-pair coverage: %s.\n" % vtxt)
+md.append("\nNote: four-group change classification repeated within the cognition domain only (threshold 0.5 SD of the change distribution; same model-3 covariates plus baseline self-rated memory and cognitive-test z scores). Complete-pair coverage: %s.\n" % vtxt)
 
 # ---- eTable 5. Post-registration exploratory analyses ----
 cvs_c = pd.read_csv(RB + r"\composite_vs_streams_c.csv")
@@ -307,7 +307,7 @@ for _, r in cvs_l.iterrows():
         r.cohort, r.outcome.upper(), aic_c, aic_d, cv_c, cv_d, cv_d - cv_c,
         hrci(r.HR_dDiff, r.lo, r.hi), pfmt(r.LR_p_dual_vs_comp),
         pfmt(r.LR_p_equal_weight), pfmt(r.LR_p_v1_spec)))
-md.append("\nNote: all models include model-3 covariates, baseline subjective (S0) and objective (O0) levels, and the fixed-weight composite change (dIC = [3dS + 4dO]/7); the free-composition model enters dS and dO separately. Composition HR is per 1-unit increase in dS - dO (higher values = relatively preserved subjective indicators and relatively greater objective-stream deterioration); P values are likelihood-ratio tests. The baseline-composite-only specification (controlling IC0 instead of S0 and O0 separately) is shown for transparency only; estimates are specification-sensitive and the dual-baseline specification is the formal one. C, CV = 10-fold cross-validated concordance.\n")
+md.append("\nNote: the base model included model-3 covariates, the two baseline scores (S0, O0) and the fixed-weight composite change (dIC = [3dS + 4dO]/7); the comparison model replaced dIC with the two stream change scores (dS, dO) entered separately, algebraically equivalent to adding the composition term dS - dO to the base model. Composition HR is per 1-unit increase in dS - dO (higher values = relatively preserved subjective indicators and relatively greater objective-stream deterioration); P values are likelihood-ratio tests. The baseline-composite-only specification (controlling IC0 instead of S0 and O0 separately) is shown for transparency only; estimates are specification-sensitive and the dual-baseline specification is the formal one. C, CV = 10-fold cross-validated concordance.\n")
 md.append("\n### 5b. Four-year change history beyond current (T1) capacity levels\n")
 md.append("| Cohort | Outcome | Model | AIC | C (apparent) | C (CV) | ΔC (CV) vs base | LR P vs base |")
 md.append("|---|---|---|---|---|---|---|---|")
@@ -438,7 +438,7 @@ for (c, o), sub in ph.groupby(["cohort", "outcome"]):
     flagged = ", ".join("%s (P=%s)" % (r.term, pfmt(r.p)) for _, r in sub[(sub.term != "GLOBAL") & (sub.p < 0.05)].iterrows()) or "none"
     rows.append([c, o.upper(), "%.1f (%d)" % (g.chisq, g.df), pfmt(g.p), flagged])
 add_table(rows)
-doc.add_paragraph("Note: no trajectory-group term violated the proportional-hazards assumption in any cohort or outcome.")
+doc.add_paragraph("Note: Schoenfeld tests showed no clear evidence of non-proportional hazards for the change-group terms in any cohort or outcome.")
 
 doc.add_heading("2f. E-values for pooled model-3 estimates", level=2)
 rows = [["Outcome", "Group", "HR", "E-value (raw)", "E-value (CI bound)", "E-value (HR converted)", "E-value (converted, CI bound)"]]
@@ -506,7 +506,7 @@ for oc in ["ADL5", "IADL4"]:
         pooled = "%s; P=%s; I²=%s" % (hrci(r.pooled_HR.iloc[0], r.lo.iloc[0], r.hi.iloc[0]), pfmt(r.p.iloc[0]), i2fmt(r.I2.iloc[0])) if len(r) else "—"
         rows.append([oc, GLAB[g], pooled, ccell(cmc, oc, g, "CHARLS"), ccell(cmc, oc, g, "HRS"), ccell(cmc, oc, g, "ELSA")])
 add_table(rows)
-doc.add_paragraph("Note: trajectory classification repeated within the cognition domain only; same model-3 covariates plus baseline self-rated memory and cognitive-test scores. Complete-pair coverage: %s." % vtxt)
+doc.add_paragraph("Note: change classification repeated within the cognition domain only; same model-3 covariates plus baseline self-rated memory and cognitive-test scores. Complete-pair coverage: %s." % vtxt)
 
 doc.add_heading("eTable 5. Post-registration exploratory analyses", level=1)
 doc.add_heading("5a. Fixed-weight composite change score vs freely varying composition (dual-baseline specification)", level=2)
@@ -520,7 +520,7 @@ for _, r in cvs_l.iterrows():
                  "%+.4f" % (cv_d - cv_c), hrci(r.HR_dDiff, r.lo, r.hi), pfmt(r.LR_p_dual_vs_comp),
                  pfmt(r.LR_p_equal_weight), pfmt(r.LR_p_v1_spec)])
 add_table(rows)
-doc.add_paragraph("Note: all models include model-3 covariates, baseline subjective (S0) and objective (O0) levels, and the fixed-weight composite change (dIC = [3dS + 4dO]/7); the free-composition model enters dS and dO separately. Composition HR is per 1-unit increase in dS - dO (higher values = relatively preserved subjective indicators and relatively greater objective-stream deterioration); P values are likelihood-ratio tests. The baseline-composite-only specification (controlling IC0 instead of S0 and O0 separately) is shown for transparency only; estimates are specification-sensitive and the dual-baseline specification is the formal one. C, CV = 10-fold cross-validated concordance.")
+doc.add_paragraph("Note: the base model included model-3 covariates, the two baseline scores (S0, O0) and the fixed-weight composite change (dIC = [3dS + 4dO]/7); the comparison model replaced dIC with the two stream change scores (dS, dO) entered separately, algebraically equivalent to adding the composition term dS - dO to the base model. Composition HR is per 1-unit increase in dS - dO (higher values = relatively preserved subjective indicators and relatively greater objective-stream deterioration); P values are likelihood-ratio tests. The baseline-composite-only specification (controlling IC0 instead of S0 and O0 separately) is shown for transparency only; estimates are specification-sensitive and the dual-baseline specification is the formal one. C, CV = 10-fold cross-validated concordance.")
 
 doc.add_heading("5b. Four-year change history beyond current (T1) capacity levels", level=2)
 rows = [["Cohort", "Outcome", "Model", "AIC", "C (apparent)", "C (CV)", "ΔC (CV) vs base", "LR P vs base"]]
