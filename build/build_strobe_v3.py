@@ -18,7 +18,7 @@ ITEMS = [
  ("2  Background/rationale", "Explain the scientific background and rationale for the investigation being reported",
   "Introduction, paragraphs 1\u20133 (WHO IC framework and composite scoring; untested assumption that total decline carries the same meaning regardless of composition; two measurement streams in the ICOPE basic assessment; gap in the literature)"),
  ("3  Objectives", "State specific objectives, including any prespecified hypotheses",
-  "Introduction, final paragraph (three explicit research questions\u2014composition beyond a fixed-weight composite; joint-trajectory high-risk phenotype; change beyond current levels\u2014with prespecified hypotheses: graded additive association; composition effects varying across cohorts and outcomes)"),
+  "Introduction, final paragraph (three explicit research questions\u2014composition beyond a fixed-weight composite; joint-trajectory high-risk phenotype; change beyond current levels); hypotheses for the joint-trajectory question (graded association; composition effects varying across cohorts and outcomes) follow the registered analysis plan, while the scoring-composition and change-history questions were added after registration and analysed as exploratory"),
  ("4  Study design", "Present key elements of study design early in the paper",
   "Methods, \u201cStudy Design and Data Sources\u201d (harmonised three-cohort design; landmark analysis anchored at T1; cohort-specific models pooled by random-effects meta-analysis)"),
  ("5  Setting", "Describe the setting, locations, and relevant dates, including periods of recruitment, exposure, follow-up, and data collection",
