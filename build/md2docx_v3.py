@@ -157,7 +157,7 @@ for img, cap, alt in [
      "Figure 1. STROBE participant flow for the three cohorts, with stepwise exclusion counts and reasons; the nested IADL risk sets (participants additionally free of IADL difficulty at both waves: HRS, n = 3563, 770 events; ELSA, n = 3436, 641 events) are shown beneath the HRS and ELSA primary-outcome samples.",
      "Alt text: Participant flow by eligibility stage. Rows give retained and excluded counts for each cohort. The final row gives nested IADL samples and events."),
     ("figure2_forest_m3_v3.png",
-     "Figure 2. Forest plot of pooled model-3 hazard ratios for incident ADL (primary) and IADL (secondary) difficulty by joint trajectory group (reference: stable), with cohort-specific and pooled estimates. The ADL panel also displays 95% prediction intervals. Table 2 reports between-cohort heterogeneity.",
+     "Figure 2. Forest plot of pooled model-3 hazard ratios for incident ADL (primary) and IADL (secondary) difficulty by joint change group (reference: stable), with cohort-specific and pooled estimates. The ADL panel also displays 95% prediction intervals. Table 2 reports between-cohort heterogeneity.",
      "Alt text: Forest plot with two panels (incident ADL difficulty and incident IADL difficulty). Each panel shows hazard ratios with 95% confidence intervals for subjective-only, objective-only and concordant decline versus the stable group: squares for CHARLS, circles for HRS, triangles for ELSA and diamonds for pooled estimates. Dotted lines indicate prediction intervals in the ADL panel."),
 ]:
     path = os.path.join(BASE, img)
